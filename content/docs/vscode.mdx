@@ -1,0 +1,45 @@
+---
+title: VS Code extension
+description: Open datasets in Octant from VS Code's Explorer, on your machine or over Remote-SSH.
+---
+
+The Octant extension opens datasets in a VS Code tab. It works the same in a local folder
+and in a [Remote-SSH](https://code.visualstudio.com/docs/remote/ssh) workspace on a server
+or cluster: Octant draws on your machine, and the extension serves the file's bytes from
+wherever the workspace lives. Nothing else is installed on the host.
+
+## Open a dataset
+
+- **Click a file** to open it in Octant: NetCDF (`.nc`, `.nc4`, `.cdf`, `.netcdf`), HDF-EOS
+  (`.he5`, `.hdf`), GRIB (`.grib2`, `.grb2`, `.grib`, `.grb`) and Cloud-Optimized GeoTIFF
+  (`.cog`).
+- **HDF5, MATLAB and GeoTIFF** (`.h5`, `.hdf5`, `.mat`, `.tif`, `.tiff`): right-click the
+  file and choose **Open With... > Octant**, since VS Code has other viewers for them.
+- **Zarr, OME-Zarr and Icechunk folders**: right-click the folder and choose **Open in
+  Octant**.
+
+**Open in External Browser**, in the tab's title bar, opens the same view in your browser.
+On a remote host it forwards the port for you.
+
+## Install
+
+<Callout title="Coming with the next release">
+  The extension will be on the VS Code Marketplace and Open VSX with Octant's next release.
+  Until then, build it from the Octant repository:
+
+  ```bash
+  cd editors/vscode
+  npm install
+  npm run build:web   # needs Trunk and Rust's wasm32 target
+  npm run package     # makes octant-<version>.vsix
+  ```
+
+  Then in VS Code: **Extensions > ... > Install from VSIX...**
+</Callout>
+
+## Over Remote-SSH
+
+Connect to the host with Remote-SSH as usual and open a file from the Explorer. The
+extension runs on the host, serves the file on the host's own `127.0.0.1` behind a random
+token, and VS Code forwards that port to your machine. The server stops when the VS Code
+window closes.

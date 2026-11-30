@@ -1,0 +1,35 @@
+---
+title: Data on a server or cluster
+description: Look at data on a lab server or an HPC cluster in Octant on your own machine.
+---
+
+Octant draws on your machine's GPU, so the data does not need a desktop session on the
+host: no X11, no VNC, no remote GPU. A small read-only server on the host hands Octant the
+bytes it asks for, through SSH, and Octant reads only the chunks the view needs.
+
+Pick the way that matches how you already work:
+
+| You work in | Use | Install on the host |
+|---|---|---|
+| VS Code, locally or over Remote-SSH | [the VS Code extension](/docs/vscode) | nothing |
+| Desktop Octant | [an `ssh://` address](/docs/ssh) | [`octant-serve`](/docs/octant-serve) |
+| A browser | [`octant-serve`](/docs/octant-serve) and the link it prints | `octant-serve` |
+
+Data that is already reachable over HTTP or in cloud storage (`https://`, `s3://`,
+`gs://`) needs none of this: paste its address, as in [Open a dataset](/docs/open-a-dataset).
+
+<Callout title="Coming with the next release">
+  The VS Code extension, `ssh://` addresses and `octant-serve` are new and not yet part of a
+  release. Ready-made `octant-serve` programs for Linux, the extension on the VS Code
+  Marketplace, and desktop installers that open `ssh://` come with the next release. Until
+  then, each page says how to build from source.
+</Callout>
+
+## What stays private
+
+- The server listens on the host's own loopback address (`127.0.0.1`) only, never on the
+  network, and the data is reached through your SSH connection.
+- Everything it serves sits under a random token, so other users of a shared host cannot
+  read your files through it.
+- It only reads, never writes, and never serves files outside the file or folder you gave
+  it.

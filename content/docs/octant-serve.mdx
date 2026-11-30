@@ -1,0 +1,121 @@
+---
+title: octant-serve
+description: A small read-only server for HPC hosts, so Octant on your machine reads data on the cluster.
+---
+
+`octant-serve` serves a file or folder on a host (a login node, a Slurm job) read-only, by
+byte range, for Octant on your machine. It is one self-contained program with no
+dependencies, and needs no root.
+
+Desktop Octant starts it for you when you open an [`ssh://` address](/docs/ssh). This page
+is for installing it, and for using it from a browser.
+
+## Install
+
+<Callout title="Ready-made programs coming soon">
+  Static Linux programs (`x86_64` and `aarch64`) will be attached to Octant's next release:
+  download one, copy it to `~/bin` on the host, and that is all. Until then, build it from
+  source in one of the two ways below.
+</Callout>
+
+<Tabs items={['Rust on the host', 'Build here, copy over']}>
+  <Tab value="Rust on the host">
+    With Rust on the host (or installed in your home folder: `curl https://sh.rustup.rs | sh`):
+
+    ```bash
+    cargo install --git https://github.com/ndvis/octant octant-serve
+    ```
+
+    This puts `octant-serve` in `~/.cargo/bin`.
+
+  </Tab>
+  <Tab value="Build here, copy over">
+    Build a static Linux program on your own machine (macOS or Linux, in an Octant checkout)
+    and copy it to the host. `uname -m` on the host says `x86_64` or `aarch64`; use that in the
+    target's name.
+
+    ```bash
+    cd tools/octant-serve
+    rustup target add x86_64-unknown-linux-musl
+    CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld \
+      cargo build --release --target x86_64-unknown-linux-musl
+    scp target/x86_64-unknown-linux-musl/release/octant-serve hpc:~/bin/
+    ```
+
+    If you copy it some other way (a file browser, drag and drop), make it runnable on the
+    host: `chmod +x ~/bin/octant-serve`.
+
+  </Tab>
+</Tabs>
+
+Octant's `ssh://` finds it in the host's `PATH`, in `~/bin` or in `~/.cargo/bin`.
+
+## Open data in a browser
+
+One command on your machine connects, forwards a port and starts the server:
+
+```bash
+ssh -t -L 8765:127.0.0.1:8765 hpc octant-serve --port 8765 --idle-timeout 2h /scratch/me/run.zarr
+```
+
+It prints a link to open in your browser, and the address to paste into desktop Octant:
+
+```text
+Then open in your browser:
+
+  https://ndvis.github.io/octant/?src=http://127.0.0.1:8765/t/<token>/fs/run.zarr
+
+or paste into desktop Octant's Dataset panel:
+
+  http://127.0.0.1:8765/t/<token>/fs/run.zarr
+```
+
+- Keep `-t`: without it, closing `ssh` (Ctrl-C) leaves the server running on the host.
+- `--idle-timeout 2h` stops the server after two hours without requests, should the
+  connection drop.
+- Firefox and Chrome ask once to allow access to devices on your local network: allow it.
+- Safari blocks an `https` page from reading a local `http` address. Use `--web-dir`,
+  below, or another browser.
+
+Started on the host itself instead (`octant-serve /scratch/me/run.zarr`), it picks a free
+port and prints the `ssh -L` command to run on your machine first.
+
+### Every browser: `--web-dir`
+
+With a copy of Octant's web app on the host, `octant-serve` serves the app as well, from
+the same address as the data. Every browser opens that link, Safari included, with no
+prompt.
+
+```bash
+# On your machine, in an Octant checkout (needs Trunk and Rust's wasm32 target):
+trunk build --release --public-url ./ --dist octant-web
+scp -r octant-web hpc:~/
+
+ssh -t -C -L 8765:127.0.0.1:8765 hpc \
+  octant-serve --port 8765 --idle-timeout 2h --web-dir ~/octant-web /scratch/me/run.zarr
+```
+
+The app is about 30 MB, loaded once per run; `-C` compresses it through the connection.
+
+## What it serves
+
+- A file serves its folder, so sidecar files next to it (a GRIB file's `.idx`) stay
+  reachable. A folder serves itself.
+- Paths leading out of it, through `..` or symbolic links, are refused
+  (`--follow-symlinks` allows links).
+- It listens on `127.0.0.1` only (`--bind` changes that) and serves everything under a
+  random token, so other users of a shared host cannot read your files.
+- Zarr folders without consolidated metadata open in the browser. Desktop Octant needs
+  consolidated metadata for now.
+
+## Options
+
+| Option | Meaning |
+|---|---|
+| `--port N` | The port to listen on; any free one without it |
+| `--bind ADDR` | The address to listen on; `127.0.0.1` without it |
+| `--idle-timeout T` | Stop after `T` without requests: `90s`, `30m`, `2h` |
+| `--web-dir DIR` | Also serve Octant's web app from `DIR` (a `trunk build --public-url ./` output) |
+| `--follow-symlinks` | Serve symbolic links that point outside the served folder |
+| `--json` | Print one line of JSON (`port`, `token`, `base_url`, `target_url`, `web_url`) for scripts |
+| `--token-stdin` | Read the token from the first input line; what Octant's `ssh://` uses |

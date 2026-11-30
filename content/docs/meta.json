@@ -5,10 +5,16 @@
     "index",
     "installation",
     "open-a-dataset",
-    "---Reference---",
     "formats",
+    "---Data on a server or cluster---",
+    "remote-data",
+    "vscode",
+    "octant-serve",
+    "ssh",
+    "---Controls---",
     "keyboard-shortcuts",
     "voice-commands",
+    "---Share and automate---",
     "share-links",
     "snapshots"
   ]

@@ -1,0 +1,80 @@
+---
+title: Open over SSH
+description: Open a dataset on a server or cluster in desktop Octant with an ssh:// address.
+---
+
+Desktop Octant opens data on any host you reach with `ssh`. Give it an `ssh://` address,
+in the Dataset panel or on the command line:
+
+```bash
+octant ssh://hpc/~/runs/output.nc
+```
+
+Octant logs in with your own `ssh`, starts [`octant-serve`](/docs/octant-serve) on the
+host, and reads the data through that connection. Every [format](/docs/formats) opens this
+way.
+
+<Callout title="Coming with the next release">
+  `ssh://` addresses are new and not yet in a desktop release. Until then, install Octant
+  from source: `cargo install --git https://github.com/ndvis/octant octant` (see
+  [Installation](/docs/installation#from-source) for what the build needs).
+</Callout>
+
+## Before the first time
+
+1. [Install `octant-serve`](/docs/octant-serve#install) on the host, in `~/bin`,
+   `~/.cargo/bin` or anywhere in its `PATH`.
+2. Check that `ssh hpc` logs you in from a terminal on your machine.
+
+Octant uses your `ssh` as it is: your `~/.ssh/config` host names, keys, agent and
+`ProxyJump` all apply.
+
+## Addresses
+
+| Address | Opens |
+|---|---|
+| `ssh://hpc/~/runs/output.nc` | `runs/output.nc` in your home folder on `hpc` |
+| `ssh://hpc/scratch/me/run.zarr` | `/scratch/me/run.zarr`, an absolute path |
+| `ssh://me@hpc.example.org:2222/data/x.grib2` | As user `me`, on SSH port `2222` |
+
+Spaces and other special characters in the path are written as in a URL (`%20` for a
+space).
+
+## Passwords and second factors
+
+When you start Octant from a terminal, `ssh` asks for a password or a second factor there.
+Started from its app icon, Octant has no terminal to ask in, so the host must let you in
+without asking: a key in your SSH agent, or a connection that is already open and shared.
+For a cluster that always asks for a second factor, add this to `~/.ssh/config` on your
+machine, then log in once with `ssh hpc` in a terminal and keep it open:
+
+```text
+Host hpc
+  ControlMaster auto
+  ControlPath ~/.ssh/control-%r@%h:%p
+  ControlPersist 4h
+```
+
+## While it is open
+
+- One connection serves each address, however many plots read from it.
+- After your laptop sleeps or the network changes, Octant reconnects within about a minute,
+  under the same address, and the data keeps loading.
+- Remove the dataset (once no plot shows it) or quit Octant, and the connection and the
+  server on the host stop. Should Octant end without closing them, the server stops itself
+  after 30 minutes without requests.
+
+## When it does not open
+
+| Message | What to do |
+|---|---|
+| `octant-serve is not installed on hpc` | Install it on the host, in `~/bin`, `~/.cargo/bin` or the `PATH` |
+| `octant-serve on hpc is too old; update it` | Install the current version over the old one |
+| `no ssh program found` | Install OpenSSH on your machine |
+| `Permission denied` | Octant could not log in without asking; see [above](#passwords-and-second-factors) |
+
+Zarr folders without consolidated metadata do not open over `ssh://` yet. Open them in the
+browser through [`octant-serve`](/docs/octant-serve#open-data-in-a-browser), or consolidate
+them first.
+
+The browser cannot open `ssh://` addresses; use [`octant-serve`](/docs/octant-serve) there.

@@ -17,6 +17,8 @@ description: The file formats and storage Octant reads.
 
 - Local disk (desktop), or files picked or dropped in the browser
 - Amazon S3, Google Cloud Storage, Azure, and plain HTTP
+- A server or HPC cluster you reach with SSH, through `octant-serve` or the VS Code
+  extension (see [Data on a server or cluster](/docs/remote-data))
 
 Zarr, Icechunk and GeoTIFF read only the chunks the view needs. NetCDF, HDF5 and GRIB
 read locally or remotely over HTTP or S3, on desktop and in the browser.
