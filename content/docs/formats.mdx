@@ -1,29 +1,35 @@
 ---
 title: Supported formats
-description: The file formats and storage Octant reads.
+description: File formats and storage backends supported by Octant.
 ---
 
 | Format | Notes |
 |---|---|
-| [Zarr](https://zarr.dev/) v2 and v3 | Including sharded arrays, GeoZarr `multiscales` pyramids |
-| [Icechunk](https://icechunk.io/) | Repositories, including virtual chunks pointing into other files |
-| [OME-Zarr](https://ngff.openmicroscopy.org/) | Images, label images and plates, with their OMERO channel settings |
-| GeoTIFF, Cloud-Optimized GeoTIFF | Reads overviews as pyramid levels |
+| [Zarr](https://zarr.dev/) v2 and v3 | Supports sharded arrays and GeoZarr `multiscales` pyramids |
+| [Icechunk](https://icechunk.io/) | Supports repositories and virtual chunks referencing external files |
+| [OME-Zarr](https://ngff.openmicroscopy.org/) | Supports images, label images, and plates, including OMERO channel settings |
+| GeoTIFF and Cloud-Optimized GeoTIFF (COG) | Reads internal overviews as multiscale pyramid levels |
 | [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) | Classic and NetCDF-4 |
-| [HDF5](https://www.hdfgroup.org/solutions/hdf5/), MATLAB v7.3 `.mat` | |
-| GRIB2 | JPEG2000-packed fields on desktop only; NOAA and ECMWF sidecar indexes (`.idx`, `.index`) speed up remote files on desktop |
+| [HDF5](https://www.hdfgroup.org/solutions/hdf5/) and MATLAB v7.3 (`.mat`) | |
+| GRIB2 | JPEG2000-packed fields are supported on desktop only; NOAA and ECMWF sidecar indexes (`.idx`, `.index`) accelerate remote reads on desktop |
 
-## Where data can live
+## Storage backends
 
-- Local disk (desktop), or files picked or dropped in the browser
-- Amazon S3, Google Cloud Storage, Azure, and plain HTTP
-- A server or HPC cluster you reach with SSH, through `octant-serve` or the VS Code
+Octant can read datasets from the following locations:
+
+- **Local storage:** directly from disk on desktop, or via file picker and drag-and-drop in
+  the browser
+- **Cloud and HTTP:** Amazon S3, Google Cloud Storage, Azure Blob Storage, and plain HTTP
+- **Remote servers and HPC clusters:** over SSH using `octant-serve` or the VS Code
   extension (see [Data on a server or cluster](/docs/remote-data))
 
-Zarr, Icechunk and GeoTIFF read only the chunks the view needs. NetCDF, HDF5 and GRIB
-read locally or remotely over HTTP or S3, on desktop and in the browser.
+For Zarr, Icechunk, and GeoTIFF datasets, Octant reads only the chunks visible in the
+current viewport. NetCDF, HDF5, and GRIB2 files can be read locally or remotely over HTTP
+and S3 on both desktop and web.
 
-## In the browser
+## Browser limitations
 
-A browser reads a remote server only when it answers with CORS headers. Stores without
-them open in the desktop app; the gallery marks them **Desktop only**.
+Web browsers only allow Octant to read from remote servers that include Cross-Origin
+Resource Sharing (CORS) headers in their responses. Datasets hosted on servers without CORS
+headers can still be opened in the desktop application; these entries are marked **Desktop
+only** in the gallery.

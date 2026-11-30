@@ -1,48 +1,53 @@
 ---
 title: Share links
-description: Links that open a dataset in Octant with a given plot.
+description: Create URLs that open a specific dataset, variable, and view configuration in Octant.
 ---
 
-A share link is the web app's address with a readable query describing the plot:
+A share link is an Octant web app URL with human-readable query parameters that describe
+the exact plot to render:
 
 ```text
 https://ndvis.github.io/octant/?src=https://x/a.zarr&var=t2m&plot=heatmap&time=2020-01-01
 ```
 
-It opens in the browser, or in the desktop app when pasted into its address field.
-**Share** in the Settings header builds one for the current plot.
+Opening a share link launches the view directly in your browser, or you can paste the same
+URL into desktop Octant's address field. Click **Share** in the **Settings** panel header
+to generate and copy a link for your current plot automatically.
 
-## Keys
+## Query parameters
 
-| Key | Meaning |
+| Parameter | Description |
 |---|---|
-| `src` | The store address; `http(s)://`, `s3://` or `gs://`, never a local path |
-| `var` | The variable to plot; for a multiscale pyramid, its finest level (level 0) |
-| `multiscale_level` | Which level of a pyramid to read: `2` asks for level 2 (0 is the finest), or a coarser one if level 2 doesn't fit in memory; `auto:2` starts with at least level 2's detail, keeps refining as you zoom, and is also limited by memory. Without it, Octant picks the level that fits the screen |
-| `axes` | Dimensions on x, y and, for 3D plots, z: `lon,lat` |
-| `anim` | The dimension to animate along |
-| `<dimension>` | A dimension's value or range, `time=2020-01-01..2020-12-31`; `dim.<name>` for a dimension named like a key |
-| `step` | The animated dimension's current step |
-| `plot` | `heatmap`, `line`, `surface`, `volume`, `sphere` or `point cloud` |
-| `cmap` | The colormap, as `family:name` |
-| `range` | The color range, `250..310` |
-| `view` | A zoomed heatmap's visible window, `x0..x1,y0..y1` in coordinate values |
-| `camera` | A 3D plot's camera, `pitch,yaw,distance`: angles in degrees, then the distance to the point looked at; three more numbers, `x,y,z`, when that point is off center (never for the sphere). `camera=14.3,-30,2.6` |
-| `overlay` | A variable drawn over the heatmap; repeat for more |
+| `src` | Dataset URL (`http(s)://`, `s3://`, or `gs://`). Local filesystem paths are not supported in share links. |
+| `var` | Variable to plot. For a multiscale pyramid, specify the finest level (level `0`). |
+| `multiscale_level` | Pyramid resolution level to load: an integer such as `2` requests level `2` (`0` is finest), falling back to a coarser level if it exceeds available memory; `auto:2` starts at level `2` detail or finer and refines dynamically as you zoom, subject to memory limits. When omitted, Octant selects the level matching the viewport. |
+| `axes` | Comma-separated dimensions mapped to the x, y, and (for 3D plots) z axes, e.g., `lon,lat`. |
+| `anim` | Dimension to animate along. |
+| `<dimension>` | Coordinate value or slice range for a dimension, e.g., `time=2020-01-01..2020-12-31`. Prefix with `dim.` (`dim.<name>`) if a dimension name collides with a reserved query parameter. |
+| `step` | Initial step along the animated dimension. |
+| `plot` | Plot type: `heatmap`, `line`, `surface`, `volume`, `sphere`, or `point cloud`. |
+| `cmap` | Colormap identifier in `family:name` format. |
+| `range` | Colorbar minimum and maximum values, e.g., `250..310`. |
+| `view` | Visible viewport bounds for a zoomed heatmap (`x0..x1,y0..y1`) in coordinate units. |
+| `camera` | Camera orientation for 3D plots as `pitch,yaw,distance` (angles in degrees, followed by distance to the target point). Append three optional coordinates (`x,y,z`) when the target point is off-center (not applicable to `sphere`). Example: `camera=14.3,-30,2.6`. |
+| `overlay` | Variable rendered as an overlay on top of a heatmap; repeat the parameter to add multiple overlays. |
 
-Values are written as the coordinates read: ISO dates, numbers in the coordinate's
-units, or labels; `#n` is the n-th position.
+Coordinate values follow the dataset's native representation—ISO dates, numeric values in
+coordinate units, or category labels. Use `#n` to select the `n`-th index position
+directly.
 
-## Link to Octant from your own page
+## Embedding an "Open in Octant" badge
 
-Add an **Open in Octant** badge to a README, a dataset page or a paper's website. Pick
-the long or the short badge, copy its snippet, and replace the link with your own: the
-one **Share** copies in Octant, or the web app's address with `?src=` and your store.
+You can add an **Open in Octant** badge to a README, dataset landing page, or publication
+website. Choose either the full badge or the compact icon, copy the snippet below, and
+replace the example URL with your own share link (generated with **Share** in Octant or
+constructed manually with `?src=`).
 
 <BadgePreview />
 
-The badges carry their own dark background, so they read on light and dark pages, and
-need no script or stylesheet: they work on GitHub, GitLab, PyPI, Zenodo and any website.
+The SVG badges include a built-in dark background so they remain legible on both light and
+dark pages, and they require no external scripts or stylesheets—making them compatible with
+GitHub, GitLab, PyPI, Zenodo, and any standard website.
 
 <Tabs items={['Markdown', 'HTML']}>
   <Tab value="Markdown">
@@ -71,7 +76,7 @@ need no script or stylesheet: they work on GitHub, GitLab, PyPI, Zenodo and any 
   </Tab>
 </Tabs>
 
-A link can hold more than `src`: add `&var=` to choose the variable, or any [key](#keys)
-above. When the store address itself holds `&` or `?`, encode it
-(`encodeURIComponent` in JavaScript, `urllib.parse.quote(url, safe="")` in Python), as
-**Share** does.
+You can append `&var=` or any other [query parameter](#query-parameters) to customize the
+initial view. If the dataset URL itself contains `&` or `?` characters, percent-encode it
+first (for example, with `encodeURIComponent` in JavaScript or
+`urllib.parse.quote(url, safe="")` in Python), just as Octant's **Share** button does.

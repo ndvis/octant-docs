@@ -1,37 +1,39 @@
 ---
 title: Introduction
-description: What Octant is and what it reads.
+description: Overview of Octant, its visualization modes, and supported data sources.
 ---
 
-Octant is an interactive viewer for N-dimensional datasets, stored locally or in cloud
-object storage. It is built in Rust with GPU rendering, and runs as a desktop app and in
-the browser from the same code.
+Octant is a GPU-accelerated, interactive viewer for N-dimensional datasets stored locally or
+in cloud object storage. Written in Rust, it runs both as a native desktop application and
+as a web application compiled from the same codebase.
 
-It brings Earth-science and bioimaging data into one app: GRIB forecasts and NetCDF model
-output next to OME-Zarr plates, drawn as heatmaps, globes, surfaces or GPU volumes on the
-same data.
+Octant brings Earth-science and bioimaging workflows into a single tool: inspect GRIB
+forecasts and NetCDF model outputs alongside OME-Zarr microscopy plates, and switch between
+heatmaps, globes, 3D surfaces, and volumetric renderings without reloading your data.
 
 <Cards>
   <Card title="Installation" href="/docs/installation">
-    Desktop installers for macOS, Windows and Linux, or build from source.
+    Download desktop installers for macOS, Windows, and Linux, or build from source.
   </Card>
   <Card title="Open a dataset" href="/docs/open-a-dataset">
-    A local file, a cloud store, or a dataset from the gallery.
+    Load a local file, a cloud object store, or a shared link.
   </Card>
   <Card title="Supported formats" href="/docs/formats">
-    Zarr, Icechunk, OME-Zarr, NetCDF, HDF5, GRIB and GeoTIFF.
+    Zarr, Icechunk, OME-Zarr, GeoTIFF, NetCDF, HDF5, and GRIB2.
   </Card>
   <Card title="Data on a server or cluster" href="/docs/remote-data">
-    Look at data on a lab server or an HPC cluster, from VS Code, desktop Octant or a browser.
+    Explore datasets on a remote server or HPC cluster from VS Code, desktop Octant, or a
+    browser.
   </Card>
   <Card title="Gallery" href="/gallery">
-    Public datasets to open with one click.
+    Browse public datasets and open them in one click.
   </Card>
 </Cards>
 
-## Desktop or browser
+## Desktop vs. browser
 
-Octant is built first for the desktop, where it has your GPU, memory and files to itself.
-The [web app](https://ndvis.github.io/octant/) runs the same code compiled to WebAssembly,
-for a quick look or a shared link. In the browser, a server must allow cross-origin
-requests (CORS) for Octant to read it.
+Octant is designed primarily as a desktop application, giving it direct access to your GPU,
+system memory, and local filesystem. The [web app](https://ndvis.github.io/octant/) runs
+the same codebase compiled to WebAssembly, making it convenient for quick previews and
+sharing links. Because web browsers enforce cross-origin security restrictions, remote data
+servers must send CORS headers to be accessed from the web app.

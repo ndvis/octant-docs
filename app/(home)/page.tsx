@@ -22,15 +22,15 @@ const WORDS = [
 const ROWS = [
   {
     title: "Straight from the cloud",
-    body: "Zarr, Icechunk, OME-Zarr, NetCDF, HDF5, GRIB and GeoTIFF from S3, Google Cloud, Azure or HTTP. Only the chunks on screen are read.",
+    body: "Stream Zarr, Icechunk, OME-Zarr, NetCDF, HDF5, GRIB, and GeoTIFF from S3, Google Cloud, Azure, or HTTP. Octant reads only the chunks visible on screen.",
   },
   {
     title: "Every view, one click",
-    body: "Heatmap, globe, surface, volume or point cloud: switch on the same data, and animate along any dimension.",
+    body: "Switch between heatmaps, globes, 3D surfaces, volumes, and point clouds on the same dataset, and animate along any dimension.",
   },
   {
     title: "One link, any screen",
-    body: "Share what you see. The link opens the same view in the browser, or in the desktop app.",
+    body: "Share your exact view with a single URL. Links open the same plot in a web browser or in the desktop application.",
   },
 ];
 

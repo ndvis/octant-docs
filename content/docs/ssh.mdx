@@ -1,52 +1,57 @@
 ---
 title: Open over SSH
-description: Open a dataset on a server or cluster in desktop Octant with an ssh:// address.
+description: Open datasets on a remote server or HPC cluster directly in desktop Octant using an ssh:// URL.
 ---
 
-Desktop Octant opens data on any host you reach with `ssh`. Give it an `ssh://` address,
-in the Dataset panel or on the command line:
+Desktop Octant can open datasets on any remote host accessible via `ssh`. Enter an `ssh://`
+URL in the **Dataset** panel or pass it on the command line:
 
 ```bash
 octant ssh://hpc/~/runs/output.nc
 ```
 
-Octant logs in with your own `ssh`, starts [`octant-serve`](/docs/octant-serve) on the
-host, and reads the data through that connection. Every [format](/docs/formats) opens this
-way.
+Octant connects using your local `ssh` client, starts [`octant-serve`](/docs/octant-serve)
+on the remote host, and streams the dataset over the SSH tunnel. Every
+[supported format](/docs/formats) works over SSH.
 
-<Callout title="Coming with the next release">
-  `ssh://` addresses are new and not yet in a desktop release. Until then, install Octant
-  from source: `cargo install --git https://github.com/ndvis/octant octant` (see
-  [Installation](/docs/installation#from-source) for what the build needs).
+<Callout title="Coming in the next release">
+  Support for `ssh://` URLs is new and is not yet included in prebuilt desktop installers.
+  Until the next release, install Octant from source with
+  `cargo install --git https://github.com/ndvis/octant octant` (see
+  [Installation](/docs/installation#from-source) for build prerequisites).
 </Callout>
 
-## Before the first time
+## Prerequisites
 
-1. [Install `octant-serve`](/docs/octant-serve#install) on the host, in `~/bin`,
-   `~/.cargo/bin` or anywhere in its `PATH`.
-2. Check that `ssh hpc` logs you in from a terminal on your machine.
+1. [Install `octant-serve`](/docs/octant-serve#install) on the remote host in `~/bin`,
+   `~/.cargo/bin`, or another directory on your `PATH`.
+2. Verify that `ssh hpc` connects cleanly from a terminal on your local machine.
 
-Octant uses your `ssh` as it is: your `~/.ssh/config` host names, keys, agent and
-`ProxyJump` all apply.
+Octant invokes your system `ssh` binary directly, so all settings in `~/.ssh/config`—such
+as host aliases, identity keys, SSH agent forwarding, and `ProxyJump`—apply automatically.
 
-## Addresses
+## URL syntax
 
-| Address | Opens |
+| URL | Target path |
 |---|---|
-| `ssh://hpc/~/runs/output.nc` | `runs/output.nc` in your home folder on `hpc` |
-| `ssh://hpc/scratch/me/run.zarr` | `/scratch/me/run.zarr`, an absolute path |
-| `ssh://me@hpc.example.org:2222/data/x.grib2` | As user `me`, on SSH port `2222` |
+| `ssh://hpc/~/runs/output.nc` | `runs/output.nc` relative to your home directory on `hpc` |
+| `ssh://hpc/scratch/me/run.zarr` | Absolute path `/scratch/me/run.zarr` on `hpc` |
+| `ssh://me@hpc.example.org:2222/data/x.grib2` | Connects as user `me` on SSH port `2222` |
 
-Spaces and other special characters in the path are written as in a URL (`%20` for a
+Spaces and other special characters in paths must be URL-encoded (for example, `%20` for a
 space).
 
-## Passwords and second factors
+## Passwords and multi-factor authentication
 
-When you start Octant from a terminal, `ssh` asks for a password or a second factor there.
-Started from its app icon, Octant has no terminal to ask in, so the host must let you in
-without asking: a key in your SSH agent, or a connection that is already open and shared.
-For a cluster that always asks for a second factor, add this to `~/.ssh/config` on your
-machine, then log in once with `ssh hpc` in a terminal and keep it open:
+When you launch Octant from a terminal, `ssh` can prompt for passwords or multi-factor
+authentication (MFA) codes directly in that terminal. When launched from a desktop icon,
+however, Octant has no attached terminal for interactive prompts, so authentication must
+succeed non-interactively—either through a key loaded in your SSH agent or by reusing an
+existing multiplexed connection.
+
+For clusters that always require interactive MFA, add connection multiplexing to
+`~/.ssh/config` on your local machine, then log in once from a terminal with `ssh hpc`
+before opening datasets in Octant:
 
 ```text
 Host hpc
@@ -55,26 +60,29 @@ Host hpc
   ControlPersist 4h
 ```
 
-## While it is open
+## Connection lifecycle
 
-- One connection serves each address, however many plots read from it.
-- After your laptop sleeps or the network changes, Octant reconnects within about a minute,
-  under the same address, and the data keeps loading.
-- Remove the dataset (once no plot shows it) or quit Octant, and the connection and the
-  server on the host stop. Should Octant end without closing them, the server stops itself
-  after 30 minutes without requests.
+- **Shared tunnel:** Each `ssh://` dataset uses a single SSH connection, regardless of how
+  many plots read from it.
+- **Automatic reconnection:** If your computer wakes from sleep or switches networks, Octant
+  reconnects automatically within about a minute and resumes loading data without losing
+  your view.
+- **Automatic cleanup:** Removing the dataset (once no plots reference it) or quitting
+  Octant terminates both the SSH connection and the remote `octant-serve` process. If Octant
+  exits unexpectedly, the remote server shuts itself down after 30 minutes of inactivity.
 
-## When it does not open
+## Troubleshooting
 
-| Message | What to do |
+| Error message | Resolution |
 |---|---|
-| `octant-serve is not installed on hpc` | Install it on the host, in `~/bin`, `~/.cargo/bin` or the `PATH` |
-| `octant-serve on hpc is too old; update it` | Install the current version over the old one |
-| `no ssh program found` | Install OpenSSH on your machine |
-| `Permission denied` | Octant could not log in without asking; see [above](#passwords-and-second-factors) |
+| `octant-serve is not installed on hpc` | Install `octant-serve` on the host in `~/bin`, `~/.cargo/bin`, or a directory in `PATH` |
+| `octant-serve on hpc is too old; update it` | Replace the remote binary with the latest version of `octant-serve` |
+| `no ssh program found` | Install an OpenSSH client on your local machine |
+| `Permission denied` | Non-interactive login failed; see [Passwords and multi-factor authentication](#passwords-and-multi-factor-authentication) |
 
-Zarr folders without consolidated metadata do not open over `ssh://` yet. Open them in the
-browser through [`octant-serve`](/docs/octant-serve#open-data-in-a-browser), or consolidate
-them first.
+Zarr directories without consolidated metadata are not yet supported over `ssh://`. Either
+consolidate their metadata first, or open them in a browser using
+[`octant-serve`](/docs/octant-serve#open-data-in-a-browser).
 
-The browser cannot open `ssh://` addresses; use [`octant-serve`](/docs/octant-serve) there.
+Web browsers cannot open `ssh://` URLs directly; use [`octant-serve`](/docs/octant-serve)
+with SSH port forwarding instead.

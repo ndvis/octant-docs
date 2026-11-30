@@ -6,7 +6,7 @@ import { asset, gitConfig } from "@/lib/shared";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Public datasets to open in Octant, each credited to its provider.",
+    "Curated public datasets you can open directly in Octant, each credited to its original provider.",
 };
 
 export default function GalleryPage() {
@@ -31,15 +31,16 @@ export default function GalleryPage() {
     <main className="container mx-auto max-w-6xl py-12 px-4">
       <h1 className="text-3xl font-bold mb-2">Gallery</h1>
       <p className="text-fd-muted-foreground mb-8 max-w-2xl">
-        Public datasets read straight from cloud storage. Open one in Octant's
-        web app, or copy its link and paste it into the desktop app. Each
-        dataset belongs to its provider: follow the credit and license on its
-        page.{" "}
+        Explore public datasets streamed directly from cloud object storage.
+        Open any entry in Octant&apos;s web app, or copy its link to paste into
+        the desktop application. All datasets remain the property of their
+        respective providers; please follow the attribution and license terms on
+        each entry&apos;s page.{" "}
         <a
           className="underline"
           href={`https://github.com/${gitConfig.user}/${gitConfig.repo}/tree/${gitConfig.branch}/content/gallery`}
         >
-          Add a dataset
+          Contribute a dataset
         </a>
         .
       </p>

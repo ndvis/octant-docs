@@ -1,35 +1,38 @@
 ---
 title: Data on a server or cluster
-description: Look at data on a lab server or an HPC cluster in Octant on your own machine.
+description: Explore datasets stored on a lab server or HPC cluster using Octant on your local machine.
 ---
 
-Octant draws on your machine's GPU, so the data does not need a desktop session on the
-host: no X11, no VNC, no remote GPU. A small read-only server on the host hands Octant the
-bytes it asks for, through SSH, and Octant reads only the chunks the view needs.
+Because Octant renders on your local GPU, you do not need a remote desktop environment on
+the host—no X11 forwarding, no VNC, and no remote GPU. Instead, a lightweight, read-only
+server on the remote host streams only the requested byte ranges over SSH, so Octant fetches
+just the chunks needed for the current view.
 
-Pick the way that matches how you already work:
+Choose the workflow that best fits your setup:
 
-| You work in | Use | Install on the host |
+| Environment | Recommended method | Required on remote host |
 |---|---|---|
-| VS Code, locally or over Remote-SSH | [the VS Code extension](/docs/vscode) | nothing |
-| Desktop Octant | [an `ssh://` address](/docs/ssh) | [`octant-serve`](/docs/octant-serve) |
-| A browser | [`octant-serve`](/docs/octant-serve) and the link it prints | `octant-serve` |
+| VS Code (local or Remote-SSH) | [VS Code extension](/docs/vscode) | Nothing |
+| Desktop Octant | [`ssh://` URL](/docs/ssh) | [`octant-serve`](/docs/octant-serve) |
+| Web browser | [`octant-serve`](/docs/octant-serve) and its generated link | `octant-serve` |
 
-Data that is already reachable over HTTP or in cloud storage (`https://`, `s3://`,
-`gs://`) needs none of this: paste its address, as in [Open a dataset](/docs/open-a-dataset).
+If your dataset is already accessible over HTTP or in cloud object storage (`https://`,
+`s3://`, `gs://`), you do not need any of these methods—simply paste its URL into Octant as
+described in [Open a dataset](/docs/open-a-dataset).
 
-<Callout title="Coming with the next release">
-  The VS Code extension, `ssh://` addresses and `octant-serve` are new and not yet part of a
-  release. Ready-made `octant-serve` programs for Linux, the extension on the VS Code
-  Marketplace, and desktop installers that open `ssh://` come with the next release. Until
-  then, each page says how to build from source.
+<Callout title="Coming in the next release">
+  The VS Code extension, `ssh://` URLs, and `octant-serve` are new features scheduled for
+  the next release. Prebuilt Linux binaries for `octant-serve`, the VS Code Marketplace
+  listing, and desktop installers with `ssh://` support will be available then. In the
+  meantime, each guide below includes instructions for building from source.
 </Callout>
 
-## What stays private
+## Security and privacy
 
-- The server listens on the host's own loopback address (`127.0.0.1`) only, never on the
-  network, and the data is reached through your SSH connection.
-- Everything it serves sits under a random token, so other users of a shared host cannot
-  read your files through it.
-- It only reads, never writes, and never serves files outside the file or folder you gave
-  it.
+- **Loopback only:** The server binds exclusively to the host's loopback interface
+  (`127.0.0.1`), never to a public network interface, and all traffic is tunneled through
+  your SSH connection.
+- **Per-session authentication:** Every served path is scoped under a randomly generated
+  token, preventing other users on a shared host from accessing your files.
+- **Read-only and sandboxed:** The server strictly supports read operations and never serves
+  files outside the specific file or directory you expose.

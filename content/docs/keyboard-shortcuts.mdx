@@ -1,69 +1,71 @@
 ---
 title: Keyboard shortcuts
-description: Every key Octant answers to, and where it works.
+description: Reference for all keyboard shortcuts in Octant and the contexts in which they apply.
 ---
 
-Press <kbd>?</kbd> in the app for this list. On macOS <kbd>Cmd</kbd> is the
-command key; on Windows and Linux it is <kbd>Ctrl</kbd>.
+Press <kbd>?</kbd> at any time inside Octant to open the in-app shortcut reference. In the
+tables below, <kbd>Cmd</kbd> refers to the Command key on macOS and <kbd>Ctrl</kbd> on
+Windows and Linux.
 
-## Anywhere
+## Global shortcuts
 
-These work at all times, also while typing in a text field.
+These shortcuts work anywhere in the application, including while typing in a text field.
 
-| Keys | What it does |
+| Shortcut | Action |
 |---|---|
-| <kbd>Cmd</kbd> <kbd>S</kbd> | Save the figure |
-| <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>S</kbd> | Open the export dialog, with its settings |
-| <kbd>Cmd</kbd> <kbd>K</kbd> | Search the variables |
+| <kbd>Cmd</kbd> <kbd>S</kbd> | Save the current figure |
+| <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>S</kbd> | Open the export dialog with full settings |
+| <kbd>Cmd</kbd> <kbd>K</kbd> | Search variables |
 | <kbd>Cmd</kbd> <kbd>Enter</kbd> | Plot the selected variable |
-| <kbd>F6</kbd> | Move to the next area: top bar, panels, plot, colorbars |
-| <kbd>Shift</kbd> <kbd>F6</kbd> | Move to the previous area |
-| <kbd>F10</kbd> | Move to the top bar |
+| <kbd>F6</kbd> | Move focus to the next region (top bar, panels, plot, colorbars) |
+| <kbd>Shift</kbd> <kbd>F6</kbd> | Move focus to the previous region |
+| <kbd>F10</kbd> | Move focus to the top bar |
 
-## Outside text fields
+## Navigation and panels
 
-Single letters, while no text field has the cursor and no popup or dialog is open.
+Single-key shortcuts apply when no text input is focused and no popup or dialog is open.
 
-| Keys | What it does |
+| Shortcut | Action |
 |---|---|
-| <kbd>?</kbd> | Show the keyboard shortcuts |
-| <kbd>D</kbd> | Go to the Dataset panel |
-| <kbd>V</kbd> | Go to the Variables panel |
-| <kbd>A</kbd> | Go to the Dimensions panel |
-| <kbd>S</kbd> | Go to the Settings panel |
-| <kbd>B</kbd> | Go to the next colorbar |
-| <kbd>P</kbd> | Choose the plot type |
-| <kbd>M</kbd> | Type a voice command |
-| <kbd>T</kbd> | Show or hide the top bar |
-| <kbd>H</kbd> | Show the landing screen, or the plot again |
+| <kbd>?</kbd> | Show the keyboard shortcuts reference |
+| <kbd>D</kbd> | Open or focus the **Dataset** panel |
+| <kbd>V</kbd> | Open or focus the **Variables** panel |
+| <kbd>A</kbd> | Open or focus the **Dimensions** panel |
+| <kbd>S</kbd> | Open or focus the **Settings** panel |
+| <kbd>B</kbd> | Focus the next colorbar |
+| <kbd>P</kbd> | Open the plot type selector |
+| <kbd>M</kbd> | Open the voice and typed command bar |
+| <kbd>T</kbd> | Toggle the top bar |
+| <kbd>H</kbd> | Toggle between the landing screen and the active plot |
 
-In a panel, <kbd>Esc</kbd> closes it. On the landing screen, <kbd>Esc</kbd> goes back
-to the plot.
+Press <kbd>Esc</kbd> to close an open panel, or to return from the landing screen to the
+active plot.
 
-## On the plot
+## Plot canvas
 
-While a plot is shown and the plot, or nothing, has focus.
+These shortcuts apply while a plot is visible and either the plot canvas or nothing has
+focus.
 
-| Keys | What it does |
+| Shortcut | Action |
 |---|---|
-| Arrows | Pan a 2D plot, turn a 3D one; move the value probe or the crop box |
-| <kbd>Shift</kbd> Arrows | Pan further in 2D, pan in 3D; resize the crop box |
+| Arrow keys | Pan a 2D plot, orbit a 3D plot, or move the active value probe or crop box |
+| <kbd>Shift</kbd> + Arrow keys | Pan in larger increments (2D), pan the camera (3D), or resize the crop box |
 | <kbd>+</kbd> or <kbd>=</kbd> | Zoom in |
 | <kbd>-</kbd> | Zoom out |
 | <kbd>0</kbd> | Reset the view |
-| <kbd>Enter</kbd> | Read values with the arrow keys (the probe) |
-| <kbd>Esc</kbd> | Stop reading values |
-| <kbd>C</kbd> | Show or hide the crop box |
+| <kbd>Enter</kbd> | Activate the keyboard value probe (navigate with arrow keys) |
+| <kbd>Esc</kbd> | Exit the keyboard value probe |
+| <kbd>C</kbd> | Toggle the crop box |
 
-## Playback
+## Animation playback
 
-On a plot with an animated dimension, such as time.
+These shortcuts apply when viewing a plot with an animated dimension, such as time.
 
-| Keys | What it does |
+| Shortcut | Action |
 |---|---|
-| <kbd>Space</kbd> | Play or pause |
-| <kbd>,</kbd> | Previous step |
-| <kbd>.</kbd> | Next step |
-| <kbd>Home</kbd> | First step |
-| <kbd>End</kbd> | Last step |
-| <kbd>L</kbd> | Turn looping on or off |
+| <kbd>Space</kbd> | Play or pause animation |
+| <kbd>,</kbd> | Step backward |
+| <kbd>.</kbd> | Step forward |
+| <kbd>Home</kbd> | Jump to the first step |
+| <kbd>End</kbd> | Jump to the last step |
+| <kbd>L</kbd> | Toggle playback looping |

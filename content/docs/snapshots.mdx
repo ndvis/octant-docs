@@ -1,52 +1,55 @@
 ---
 title: Thumbnails and scripting
-description: Save a share link's plot as an image from the command line.
+description: Capture static images from Octant share links via the command line for automation and gallery thumbnails.
 ---
 
-The desktop app opens a [share link](/docs/share-links), waits until the plot has
-loaded, saves it as an image and quits:
+Desktop Octant can open a [share link](/docs/share-links), wait for the plot to finish
+rendering, save it to an image file, and exit automatically:
 
 ```bash
 octant --snapshot out.png "https://ndvis.github.io/octant/?src=https://x/a.zarr&var=t2m&plot=heatmap"
 ```
 
-It waits for the data, the coordinates and, on a zoomed or multiscale view, the finer
-detail, then for four seconds without change. The panels are closed for the capture.
+Octant waits until all required data chunks, coordinates, and (for zoomed or multiscale
+views) high-resolution levels have loaded, followed by four seconds of visual stability. All
+UI panels are automatically hidden during capture.
 
-## Options
+## Command-line options
 
-| Option | Meaning |
+| Option | Description |
 |---|---|
-| `--snapshot <file>` | Where the image goes; its extension sets the format: `png`, `jpg`, `webp`, `svg` or `pdf` (SVG and PDF hold the image) |
-| `--size WxH` | The image's exact pixels, such as `800x450`: the plot scaled to cover them and cropped at the centre. Without it, the canvas's own pixels |
-| `--timeout <seconds>` | Longest wait, 120 by default |
-| `--no-colorbar` | Leave the colorbars out |
-| `--no-axes` | Leave the axes out |
+| `--snapshot <file>` | Output file path. The file extension determines the format: `png`, `jpg`, `webp`, `svg`, or `pdf` (SVG and PDF embed the rendered image). |
+| `--size WxH` | Exact output dimensions in pixels (for example, `800x450`). The plot is scaled to cover the target size and center-cropped. When omitted, the native canvas size is used. |
+| `--timeout <seconds>` | Maximum time to wait before aborting (default: `120` seconds). |
+| `--no-colorbar` | Omit colorbars from the exported image. |
+| `--no-axes` | Omit axes from the exported image. |
 
-The link may also come first, before the options.
+The share link URL may also be passed before the option flags.
 
-## In scripts
+## Scripting and exit codes
 
 | Exit code | Meaning |
 |---|---|
-| `0` | The image was saved |
-| `1` | It failed: the store could not be read, the link plotted nothing, or the timeout passed. The reason is printed |
-| `2` | The command line was wrong |
+| `0` | Snapshot saved successfully |
+| `1` | Execution failed (unreadable store, empty plot, or timeout exceeded); the error reason is printed to stderr |
+| `2` | Invalid command-line arguments |
 
-Warnings Octant shows while loading are printed too, and loading stops at the first
-error. A window opens while it captures, so it needs a display; each capture takes as
-long as the data takes to load.
+Any warnings emitted while loading are also printed, and execution aborts on the first fatal
+error. Because Octant opens a GPU-backed window to render the capture, a graphical display
+is required. Total runtime depends on how long the underlying dataset takes to stream.
 
-## Gallery thumbnails
+## Generating gallery thumbnails
 
-A gallery thumbnail is an 800x450 WebP, made any way you like. For convenience,
-`tools/thumbnails` in the [docs repository](https://github.com/ndvis/octant-docs)
-makes it this way:
+Gallery thumbnails are `800x450` WebP images that can be created with any tool. For
+convenience, the `tools/thumbnails` utility in the
+[docs repository](https://github.com/ndvis/octant-docs) automates thumbnail generation using
+Octant:
 
 ```bash
 cargo run --release --manifest-path tools/thumbnails/Cargo.toml -- <entry>
 ```
 
-It opens each entry from the link its **Open in Octant** button uses, with
-`--size 800x450`, and saves a WebP with the axes and colorbar where the entry's
-`thumbnail` points; `--no-colorbar` and `--no-axes` leave those out.
+For each specified gallery entry, the tool opens the same share link used by its
+**Open in Octant** button with `--size 800x450` and saves a WebP image (including axes and
+colorbars) to the path specified by the entry's `thumbnail` field. Pass `--no-colorbar` or
+`--no-axes` to exclude those elements.

@@ -1,51 +1,55 @@
 ---
 title: Open a dataset
-description: Open a local file, a cloud store, or a link someone shared.
+description: Load a local file, a cloud object store, a remote host path, or a shared link in Octant.
 ---
 
 <Steps>
 <Step>
 
-### Start Octant
+### Launch Octant
 
-Launch the desktop app, or open the [web app](https://ndvis.github.io/octant/).
+Open the desktop application, or visit the [web app](https://ndvis.github.io/octant/).
 
 </Step>
 <Step>
 
-### Give it an address
+### Provide a dataset location
 
-Paste a store address into the field on the start screen, or into **Dataset** in the top
-bar:
+Paste a URL or file path into the input field on the start screen, or into the **Dataset**
+panel in the top bar:
 
-- a cloud store: `s3://…`, `gs://…`, or `https://…`
-- a local file or folder (desktop), or drop one onto the window
-- a file on a server or cluster: `ssh://host/path` (desktop, see
+- **Cloud object store or HTTP:** `s3://…`, `gs://…`, or `https://…`
+- **Local file or directory (desktop):** enter a path or drag and drop the file onto the
+  window
+- **Remote server or cluster (desktop):** `ssh://host/path` (see
   [Open over SSH](/docs/ssh))
-- a share link someone sent you
+- **Share link:** paste a link created with Octant's **Share** button
 
-On the desktop you can also pass the address when starting it: `octant <url or path>`.
+On the desktop, you can also pass a URL or path directly from the command line:
+`octant <url or path>`.
 
 </Step>
 <Step>
 
-### Pick a variable and plot it
+### Select a variable and plot it
 
-**Variables** lists the arrays in the dataset. Select one, set its dimensions in
-**Dimensions**, and choose how to draw it: heatmap, line, surface, globe, volume or point
-cloud. Octant reads only the chunks the view needs, and finer levels of a multiscale
-pyramid as you zoom.
+The **Variables** panel lists all arrays available in the dataset. Select a variable,
+assign its axes and slices in the **Dimensions** panel, and choose a visualization mode:
+heatmap, line, surface, globe, volume, or point cloud. Octant fetches only the data chunks
+required for the current view and streams finer resolution levels automatically as you zoom
+in on multiscale pyramids.
 
 </Step>
 </Steps>
 
-## Try one from the gallery
+## Explore the gallery
 
-The [gallery](/gallery) lists public datasets, credited to their providers. **Open in
-Octant** opens one in the web app; **Copy link** gives a link to paste into the desktop
-app.
+The [gallery](/gallery) features a curated collection of public datasets, each credited to
+its original provider. Click **Open in Octant** to launch a dataset in the web app, or
+click **Copy link** to paste it into the desktop application.
 
-## Share what you see
+## Share your view
 
-**Share** in the Settings header copies a link to the current plot: the dataset,
-variable, dimensions, colormap and zoomed view. See [share links](/docs/share-links).
+Click **Share** in the **Settings** panel header to copy a shareable URL that captures the
+current dataset, variable, dimension selections, colormap, and viewport. See
+[Share links](/docs/share-links) for details.
