@@ -27,6 +27,93 @@ html > body[data-scroll-locked] {
   --logo-edge: #e6e8eb;
 }
 
+/* Radial format-convergence hero flow tokens (light and dark). */
+.octant-hero-flow {
+  --flow-duration: 12s;
+  --flow-track: #94a3b8;
+  --flow-glow: #6366f1;
+  --flow-cyan: #0284c7;
+  --flow-indigo: #4f46e5;
+  --flow-amber: #d97706;
+  --flow-teal: #0d9488;
+  --flow-emerald: #059669;
+  --flow-violet: #7c3aed;
+  --flow-rose: #e11d48;
+  --flow-sky: #2563eb;
+  --flow-fuchsia: #c026d3;
+}
+.dark .octant-hero-flow {
+  --flow-track: #64748b;
+  --flow-glow: #818cf8;
+  --flow-cyan: #38bdf8;
+  --flow-indigo: #818cf8;
+  --flow-amber: #fbbf24;
+  --flow-teal: #2dd4bf;
+  --flow-emerald: #34d399;
+  --flow-violet: #a78bfa;
+  --flow-rose: #fb7185;
+  --flow-sky: #60a5fa;
+  --flow-fuchsia: #e879f9;
+}
+
+.octant-flow-stage {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 14%,
+    black 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 14%,
+    black 86%,
+    transparent 100%
+  );
+}
+.octant-flow-fade {
+  opacity: 0;
+  animation: octant-flow-fade-in 0.8s ease-out 0.95s forwards;
+}
+.octant-flow-track {
+  opacity: 0;
+  animation: octant-track-fade var(--flow-duration) ease-in-out infinite;
+}
+.octant-flow-tail {
+  opacity: 0;
+  stroke-dasharray: 0.08 1.5;
+  stroke-dashoffset: -0.27;
+  animation: octant-stream-tail var(--flow-duration)
+    cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.octant-flow-dot {
+  opacity: 0;
+  stroke-dasharray: 0.0015 1.5;
+  stroke-dashoffset: -0.35;
+  animation: octant-stream-dot var(--flow-duration)
+    cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.octant-flow-label {
+  fill: currentColor;
+  opacity: 0;
+  animation: octant-label-glow var(--flow-duration) ease-in-out infinite;
+}
+.octant-flow-ping {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: octant-vertex-ping var(--flow-duration) ease-out infinite;
+}
+.octant-cube-aura {
+  opacity: 0;
+  animation: octant-cube-aura-glow var(--flow-duration) ease-in-out infinite;
+}
+.octant-cube-rim {
+  opacity: 0;
+  animation: octant-cube-rim-glow var(--flow-duration) ease-in-out infinite;
+}
+
 .octant-logo-grid {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -43,7 +130,8 @@ html > body[data-scroll-locked] {
   animation: octant-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 .octant-word {
-  animation: octant-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: 50% 50%;
+  animation: octant-unfold-up 2.8s both;
 }
 /* Rows fade up as they scroll into view, where the browser supports scroll-driven animations. */
 @supports (animation-timeline: view()) {
@@ -79,15 +167,183 @@ html > body[data-scroll-locked] {
     transform: none;
   }
 }
+@keyframes octant-unfold-up {
+  0% {
+    opacity: 0;
+    transform: translateY(75%) rotateX(-30deg);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-75%) rotateX(30deg);
+  }
+}
+@keyframes octant-flow-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes octant-track-fade {
+  0%,
+  59%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  46% {
+    opacity: 1;
+  }
+}
+/* Smooth 12s coordinated wave: gentle ease-out arrival, unhurried hold, graceful launch. */
+@keyframes octant-stream-tail {
+  0% {
+    stroke-dashoffset: -0.27;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  4% {
+    opacity: 0.7;
+  }
+  /* Phase 1: glide to hold point (t = 0.78) and softly retract tail */
+  18% {
+    stroke-dashoffset: -0.7;
+    opacity: 0.48;
+    animation-timing-function: ease-out;
+  }
+  26% {
+    stroke-dashoffset: -0.77;
+    opacity: 0.08;
+  }
+  /* Phase 2: relaunch smoothly without label into the logo perimeter (t = 1.0) */
+  42% {
+    stroke-dashoffset: -0.72;
+    opacity: 0.8;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  58% {
+    stroke-dashoffset: -1;
+    opacity: 0.55;
+  }
+  62%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes octant-stream-dot {
+  0% {
+    stroke-dashoffset: -0.35;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  4% {
+    opacity: 1;
+  }
+  /* Phase 1: settle smoothly at t = 0.78 and hold with the format label */
+  18%,
+  42% {
+    stroke-dashoffset: -0.78;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* Phase 2: glide into the Octant perimeter edge without label */
+  58% {
+    stroke-dashoffset: -1;
+    opacity: 0.8;
+  }
+  62%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes octant-label-glow {
+  0%,
+  11%,
+  45%,
+  100% {
+    opacity: 0;
+  }
+  /* Fades in smoothly during Phase 1 hold, fades out before Phase 2 launch */
+  19%,
+  38% {
+    opacity: 0.95;
+  }
+}
+@keyframes octant-vertex-ping {
+  0%,
+  55%,
+  68%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    opacity: 0.88;
+    transform: scale(1.15);
+  }
+  67% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@keyframes octant-cube-aura-glow {
+  0%,
+  56%,
+  71%,
+  100% {
+    opacity: 0;
+  }
+  62% {
+    opacity: 0.36;
+  }
+  70% {
+    opacity: 0;
+  }
+}
+@keyframes octant-cube-rim-glow {
+  0%,
+  56%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  62% {
+    opacity: 0.72;
+  }
+  69% {
+    opacity: 0;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .octant-logo-grid,
   .octant-logo-face,
   .octant-rise,
   .octant-word,
-  .octant-reveal {
+  .octant-reveal,
+  .octant-flow-fade {
     animation: none;
     opacity: 1;
     stroke-dashoffset: 0;
+  }
+  .octant-flow-tail,
+  .octant-flow-dot,
+  .octant-flow-ping,
+  .octant-cube-aura,
+  .octant-cube-rim {
+    animation: none;
+    opacity: 0;
+  }
+  .octant-flow-label,
+  .octant-flow-track {
+    animation: none;
+    opacity: 0.65;
   }
 }

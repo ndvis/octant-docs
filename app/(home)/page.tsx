@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { AnimatedLogo } from "@/components/home/animated-logo";
+import { CargoInstall } from "@/components/home/cargo-install";
 import { DownloadButton } from "@/components/home/download-button";
+import { HeroLogoFlow } from "@/components/home/hero-logo-flow";
 import { HeroVideo } from "@/components/home/hero-video";
 import { RotatingWord } from "@/components/home/rotating-word";
 import { asset, octantWebApp } from "@/lib/shared";
@@ -37,25 +38,25 @@ const ROWS = [
 export default function HomePage() {
   return (
     <main className="flex flex-col items-center px-4">
-      {/* Stacked and centered on narrow screens; text left, reel right on wide ones. */}
-      <section className="grid w-full max-w-7xl items-center gap-12 pt-16 pb-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-24">
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <AnimatedLogo />
+      {/* Stacked and centered on narrow screens; centered radial hero left, reel right on wide ones. */}
+      <section className="grid w-full max-w-7xl items-center gap-12 pt-14 pb-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-20">
+        <div className="flex min-w-0 flex-col items-center text-center">
+          <HeroLogoFlow />
           <h1
-            className="octant-rise mt-6 text-5xl sm:text-6xl font-semibold tracking-tight"
+            className="octant-rise mt-3 text-5xl font-semibold tracking-tight"
             style={{ animationDelay: "0.9s" }}
           >
             Octant
           </h1>
           <p
-            className="octant-rise mt-4 text-xl sm:text-2xl text-fd-muted-foreground"
+            className="octant-rise mt-4 text-xl text-fd-muted-foreground"
             style={{ animationDelay: "1.1s" }}
           >
             N-dimensional data, in motion. <br />
-            Explore <RotatingWord words={WORDS} />
+            <RotatingWord prefix="Explore" words={WORDS} />
           </p>
           <div
-            className="octant-rise mt-10 flex flex-wrap justify-center gap-3 lg:justify-start"
+            className="octant-rise mt-9 flex flex-wrap justify-center gap-3"
             style={{ animationDelay: "1.3s" }}
           >
             <a href={octantWebApp} className={primary}>
@@ -68,6 +69,9 @@ export default function HomePage() {
             <Link href="/gallery" className={secondary}>
               Gallery
             </Link>
+          </div>
+          <div className="octant-rise mt-5" style={{ animationDelay: "1.45s" }}>
+            <CargoInstall />
           </div>
         </div>
 
