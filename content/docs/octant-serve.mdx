@@ -14,13 +14,23 @@ connect to it from a web browser.
 
 ## Install
 
-<Callout title="Prebuilt binaries coming soon">
-  Static Linux binaries (`x86_64` and `aarch64`) will be included with the next Octant
-  release. Once available, you will only need to download the binary and place it in
-  `~/bin` on the host. Until then, build it from source using either method below.
-</Callout>
+<Tabs items={['Download a release', 'Build on the host', 'Cross-compile locally']}>
+  <Tab value="Download a release">
+    Every Octant release includes static Linux binaries for `x86_64` and `aarch64`. On the
+    remote host, download the one matching its architecture (`uname -m`) into `~/bin`:
 
-<Tabs items={['Build on the host', 'Cross-compile locally']}>
+    ```bash
+    mkdir -p ~/bin
+    curl -L -o ~/bin/octant-serve \
+      https://github.com/ndvis/octant/releases/latest/download/octant-serve-$(uname -m)-linux
+    chmod +x ~/bin/octant-serve
+    ```
+
+    Keep the name `octant-serve`: desktop Octant looks for it under that name. The binary's
+    third-party license notices are attached to the same release
+    (`octant-serve-THIRD_PARTY_LICENSES.md`).
+
+  </Tab>
   <Tab value="Build on the host">
     If Rust is available on the host (or installed in your home directory via
     `curl https://sh.rustup.rs | sh`), run:
@@ -97,17 +107,38 @@ If you place a copy of Octant's web app on the remote host, `octant-serve` can s
 the application and the dataset from the same origin. This works in every browser—including
 Safari—without triggering local-network permission prompts.
 
-```bash
-# On your local machine, inside an Octant checkout (requires Trunk and Rust's wasm32 target):
-trunk build --release --public-url ./ --dist octant-web
-scp -r octant-web hpc:~/
+Each Octant release includes the web app as `octant-web.tar.gz`. Download it once on the
+remote host, using the same release as `octant-serve`:
 
+```bash
+# On the remote host: unpacks to ~/octant-web
+curl -L https://github.com/ndvis/octant/releases/latest/download/octant-web.tar.gz | tar -xz -C ~
+```
+
+Then start the server with `--web-dir` from your local machine:
+
+```bash
 ssh -t -C -L 8765:127.0.0.1:8765 hpc \
   octant-serve --port 8765 --idle-timeout 2h --web-dir ~/octant-web /scratch/me/run.zarr
 ```
 
 The web app bundle is roughly 30 MB and is downloaded once per session; the `-C` flag
 enables SSH compression to speed up the initial transfer.
+
+#### Build the web app yourself
+
+Inside an Octant checkout on your local machine (requires Trunk and Rust's `wasm32`
+target):
+
+```bash
+trunk build --release --public-url ./ --dist octant-web
+cargo run --release --manifest-path tools/cjk_slices/Cargo.toml -- octant-web/fonts/cjk
+scp -r octant-web hpc:~/
+```
+
+The build must use `--public-url ./`, and must not be the VS Code extension's
+compressed `dist-web` folder; `octant-serve` reports an error otherwise. The second
+command adds the font slices used for Chinese, Japanese and Korean text.
 
 ## Serving behavior
 
@@ -130,7 +161,7 @@ enables SSH compression to speed up the initial transfer.
 | `--port N` | Port to listen on (defaults to an automatically selected free port) |
 | `--bind ADDR` | Network address to bind to (defaults to `127.0.0.1`) |
 | `--idle-timeout T` | Exit automatically after duration `T` with no requests (e.g., `90s`, `30m`, `2h`) |
-| `--web-dir DIR` | Also serve Octant's web app from `DIR` (built with `trunk build --public-url ./`) |
+| `--web-dir DIR` | Also serve Octant's web app from `DIR` (the release's `octant-web.tar.gz`, or a `trunk build --public-url ./`) |
 | `--follow-symlinks` | Allow serving symbolic links that resolve outside the served directory |
 | `--json` | Emit a single JSON line (`port`, `token`, `base_url`, `target_url`, `web_url`) for scripting |
 | `--token-stdin` | Read the session token from the first line of standard input (used internally by desktop Octant's `ssh://` integration) |

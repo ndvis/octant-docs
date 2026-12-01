@@ -27,20 +27,22 @@ automatically.
 
 ## Installation
 
-<Callout title="Coming in the next release">
-  The extension will be published on the VS Code Marketplace and Open VSX with the next
-  Octant release. Until then, you can build and package it from the Octant repository:
+Install **Octant** from the Extensions view (`ndvis.octant`). It is published on the
+[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ndvis.octant) for
+VS Code and on [Open VSX](https://open-vsx.org/extension/ndvis/octant) for Cursor, VSCodium
+and other VS Code-compatible editors. Each
+[Octant release](https://github.com/ndvis/octant/releases/latest) also includes the
+extension as `octant-<version>.vsix`: in the **Extensions** view, click the **...** menu and
+select **Install from VSIX...**.
 
-  ```bash
-  cd editors/vscode
-  npm install
-  npm run build:web   # requires Trunk and Rust's wasm32 target
-  npm run package     # produces octant-<version>.vsix
-  ```
+To build and package it yourself from the Octant repository:
 
-  In VS Code, open the **Extensions** view, click the **...** menu, and select
-  **Install from VSIX...**.
-</Callout>
+```bash
+cd editors/vscode
+npm install
+npm run build:web   # requires Trunk and Rust's wasm32 target
+npm run package     # produces octant-<version>.vsix
+```
 
 ## Working over Remote-SSH
 
