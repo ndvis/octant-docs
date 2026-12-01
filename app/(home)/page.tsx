@@ -20,6 +20,16 @@ const WORDS = [
   "volumes",
 ];
 
+const LINKS = [
+  {
+    label: "VS Code",
+    href: "https://marketplace.visualstudio.com/items?itemName=ndvis.octant",
+  },
+  { label: "Open VSX", href: "https://open-vsx.org/extension/ndvis/octant" },
+  { label: "octant-serve", href: "/docs/octant-serve" },
+  { label: "Docs", href: "/docs" },
+];
+
 const ROWS = [
   {
     title: "Straight from the cloud",
@@ -70,14 +80,29 @@ export default function HomePage() {
               Gallery
             </Link>
           </div>
-          <div className="octant-rise mt-5" style={{ animationDelay: "1.45s" }}>
-            <CargoInstall />
-          </div>
         </div>
 
         <div className="octant-rise w-full" style={{ animationDelay: "1.5s" }}>
           <HeroVideo />
         </div>
+      </section>
+
+      <section
+        className="octant-rise flex w-full max-w-7xl flex-wrap items-center justify-center gap-3"
+        style={{ animationDelay: "1.6s" }}
+      >
+        <CargoInstall />
+        {LINKS.map((l) => (
+          <Link
+            key={l.label}
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={secondary}
+          >
+            {l.label}
+          </Link>
+        ))}
       </section>
 
       <section className="w-full max-w-3xl py-24 flex flex-col gap-16">
@@ -89,12 +114,20 @@ export default function HomePage() {
             <p className="mt-3 text-fd-muted-foreground text-lg">{r.body}</p>
           </div>
         ))}
-        <p className="octant-reveal text-center">
-          <Link href="/docs" className="text-sm underline">
-            Read the docs
-          </Link>
-        </p>
       </section>
+
+      <footer className="w-full border-t py-6 text-center text-sm">
+        <span className="text-fd-muted-foreground">Copyright © 2026</span>{" "}
+        <a
+          href="https://lazarusa.github.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size] duration-300 ease-out hover:bg-[length:100%_1px]"
+        >
+          Lázaro Alonso
+        </a>
+        .
+      </footer>
     </main>
   );
 }
