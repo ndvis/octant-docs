@@ -72,8 +72,12 @@ Run a single command on your local machine to connect over SSH, forward a local 
 start the server:
 
 ```bash
-ssh -t -L 8765:127.0.0.1:8765 hpc octant-serve --port 8765 --idle-timeout 2h /scratch/me/run.zarr
+ssh -t -L 8765:127.0.0.1:8765 hpc '~/bin/octant-serve --port 8765 --idle-timeout 2h /scratch/me/run.zarr'
 ```
+
+A command run through `ssh` does not load your shell's startup files, so give the full path
+(`~/.cargo/bin/octant-serve` if you built it on the host). Keep the quotes: they stop your
+local shell from expanding `~` to your own home directory.
 
 `octant-serve` prints both a browser link and a URL you can paste into desktop Octant:
 
@@ -119,7 +123,7 @@ Then start the server with `--web-dir` from your local machine:
 
 ```bash
 ssh -t -C -L 8765:127.0.0.1:8765 hpc \
-  octant-serve --port 8765 --idle-timeout 2h --web-dir ~/octant-web /scratch/me/run.zarr
+  '~/bin/octant-serve --port 8765 --idle-timeout 2h --web-dir ~/octant-web /scratch/me/run.zarr'
 ```
 
 The web app bundle is roughly 30 MB and is downloaded once per session; the `-C` flag
