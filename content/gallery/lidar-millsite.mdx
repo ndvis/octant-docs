@@ -1,0 +1,28 @@
+---
+title: "Millsite"
+description: "Large industrial and terrain LiDAR point cloud (1.4 GB COPC)."
+store: https://s3.amazonaws.com/hobu-lidar/millsite.copc.laz
+format: copc
+domain: lidar
+tags: [lidar, copc, point-cloud, terrain, industrial]
+credit: "Hobu, Inc."
+license: "Public Domain"
+source_page: https://copc.io/
+open:
+  "var": "Points(x,y,z)"
+  "axes": "point"
+  "point": "#1..#33554432"
+  "plot": "points"
+  "cmap": "colorcet:diverging_rainbow_bgymr_45_85_c67"
+  "range": "0..65535"
+  "point_color": "Intensity"
+  "point_size_by": "Intensity"
+  "point_size": "2"
+  "point_size_range": "0.5..2"
+  "zscale": "1"
+  "camera": "29.5,-98.5,1.665,0.04,-0.09,-0.05"
+desktop_only: false
+thumbnail: /gallery/lidar-millsite.webp
+---
+
+High-density industrial and terrain LiDAR dataset (1.4 GB) stored as a Cloud Optimized Point Cloud (`.copc.laz`) that streams coarse octree levels first and refines as you zoom.

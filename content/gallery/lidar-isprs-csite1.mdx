@@ -1,0 +1,29 @@
+---
+title: "ISPRS Urban Site 1 (CSite1)"
+description: "ISPRS urban LiDAR classification benchmark dataset (4.5 MB LAZ)."
+store: https://media.githubusercontent.com/media/PDAL/data/main/isprs/CSite1_orig-utm.laz
+format: laz
+domain: lidar
+tags: [lidar, laz, point-cloud, urban, benchmark]
+credit: "ISPRS / PDAL sample data"
+license: "BSD-3-Clause"
+license_url: https://github.com/PDAL/data/blob/main/LICENSE
+source_page: https://github.com/PDAL/data/tree/main/isprs
+open:
+  "var": "Points(x,y,z)"
+  "axes": "point"
+  "point": "#1..#1366408"
+  "plot": "points"
+  "cmap": "colorcet:linear_tritanopic_kcw_5_95_c22"
+  "range": "4..667"
+  "point_color": "Intensity"
+  "point_size_by": "Intensity"
+  "point_size": "2"
+  "point_size_range": "0.57..2"
+  "zscale": "1"
+  "camera": "19.8,-113.2,1.455,0.03,0,-0.01"
+desktop_only: false
+thumbnail: /gallery/lidar-isprs-csite1.webp
+---
+
+ISPRS urban LiDAR benchmark dataset (`CSite1`) in UTM coordinates, widely used for ground filtering and building extraction.

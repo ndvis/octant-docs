@@ -14,6 +14,8 @@ const colors: Record<string, string> = {
     "bg-indigo-500/10 text-indigo-700 ring-indigo-500/30 dark:text-indigo-300",
   hdf5: "bg-lime-500/10 text-lime-800 ring-lime-500/30 dark:text-lime-300",
   grib: "bg-rose-500/10 text-rose-700 ring-rose-500/30 dark:text-rose-300",
+  copc: "bg-orange-500/10 text-orange-700 ring-orange-500/30 dark:text-orange-300",
+  laz: "bg-teal-500/10 text-teal-700 ring-teal-500/30 dark:text-teal-300",
 };
 
 const neutral =

@@ -24,6 +24,8 @@ export const galleryEntrySchema = z.object({
     "netcdf",
     "hdf5",
     "grib",
+    "copc",
+    "laz",
   ]),
   domain: z.enum([
     "climate",
@@ -33,6 +35,7 @@ export const galleryEntrySchema = z.object({
     "microscopy",
     "medical",
     "scivis",
+    "lidar",
     "other",
   ]),
   tags: z.array(z.string()).default([]),
