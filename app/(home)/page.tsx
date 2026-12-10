@@ -18,6 +18,7 @@ const WORDS = [
   "satellite imagery",
   "microscopy",
   "volumes",
+  "point clouds",
 ];
 
 const LINKS = [
@@ -33,7 +34,7 @@ const LINKS = [
 const ROWS = [
   {
     title: "Straight from the cloud",
-    body: "Stream Zarr, Icechunk, OME-Zarr, NetCDF, HDF5, GRIB, and GeoTIFF from S3, Google Cloud, Azure, or HTTP. Octant reads only the chunks visible on screen.",
+    body: "Stream Zarr, Icechunk, OME-Zarr, NetCDF, HDF5, GRIB, GeoTIFF, and LiDAR point clouds from S3, Google Cloud, Azure, or HTTP. Octant reads only the chunks visible on screen.",
   },
   {
     title: "Every view, one click",

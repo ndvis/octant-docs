@@ -77,7 +77,7 @@ const INPUT_LANES: StreamLane[] = [
     ly: -76,
     side: "top",
     color: "var(--flow-fuchsia)",
-    delay: 4.0,
+    delay: 4.7,
   },
 
   // Left side: extend from x = -772 into Octant's left perimeter vertices
@@ -129,6 +129,18 @@ const INPUT_LANES: StreamLane[] = [
     color: "var(--flow-teal)",
     delay: 3.3,
   },
+  {
+    id: "copc",
+    label: ".copc.laz",
+    d: "M -772 288 C -360 284, -90 260, 75.21 219.43",
+    vx: 75.21,
+    vy: 219.43,
+    lx: -49.4,
+    ly: 270,
+    side: "left",
+    color: "var(--flow-orange)",
+    delay: 4.0,
+  },
 
   // Right side: exact mirror around x = 128, extending from x = 1028
   {
@@ -178,6 +190,18 @@ const INPUT_LANES: StreamLane[] = [
     side: "right",
     color: "var(--flow-sky)",
     delay: 3.65,
+  },
+  {
+    id: "healpix",
+    label: "HEALPix",
+    d: "M 1028 288 C 616 284, 346 260, 180.79 219.43",
+    vx: 180.79,
+    vy: 219.43,
+    lx: 305.4,
+    ly: 270,
+    side: "right",
+    color: "var(--flow-lime)",
+    delay: 4.35,
   },
 ];
 
@@ -261,14 +285,14 @@ function PulseLayer({
 
 export function HeroLogoFlow() {
   return (
-    <div className="octant-flow-stage relative w-full h-[234px] overflow-hidden">
+    <div className="octant-flow-stage relative w-full h-[249px] overflow-hidden">
       <svg
         className="octant-logo octant-hero-flow absolute left-1/2 top-0 -translate-x-1/2 max-w-none"
         width={1080}
-        height={234}
-        viewBox="-772 -114 1800 390"
+        height={249}
+        viewBox="-772 -114 1800 415"
         role="img"
-        aria-label="Octant logo receiving multiscales, Zarr, Icechunk, OME-Zarr, NetCDF, HDF5, GRIB2, GeoTIFF, and CF datasets"
+        aria-label="Octant logo receiving multiscales, Zarr, Icechunk, OME-Zarr, NetCDF, HDF5, GRIB2, GeoTIFF, COPC LiDAR, HEALPix, and CF datasets"
       >
         <defs>
           <radialGradient id="octant-hub-glow" cx="50%" cy="50%" r="50%">
@@ -368,13 +392,13 @@ export function HeroLogoFlow() {
             x="-772"
             y="-114"
             width="1800"
-            height="390"
+            height="415"
           >
             <rect
               x="-772"
               y="-114"
               width="1800"
-              height="390"
+              height="415"
               fill="url(#octant-pulse-mask-grad)"
             />
           </mask>
@@ -416,7 +440,7 @@ export function HeroLogoFlow() {
             x={-380}
             y={-50}
             width={1016}
-            height={310}
+            height={350}
           />
           <GlowFilter
             id="octant-pulse-glow-top"
