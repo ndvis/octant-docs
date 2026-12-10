@@ -6,8 +6,10 @@ import { HeroVideo } from "@/components/home/hero-video";
 import { RotatingWord } from "@/components/home/rotating-word";
 import { asset, octantWebApp } from "@/lib/shared";
 
-const primary =
-  "inline-flex items-center justify-center rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground transition-colors hover:bg-fd-primary/90";
+const heroPrimary =
+  "inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-neutral-950 shadow-lg shadow-black/25 transition-colors hover:bg-white/90";
+const heroSecondary =
+  "inline-flex items-center justify-center rounded-full border border-white/25 bg-black/35 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white/15";
 const secondary =
   "inline-flex items-center justify-center rounded-full border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-fd-accent";
 
@@ -48,49 +50,65 @@ const ROWS = [
 
 export default function HomePage() {
   return (
-    <main className="flex flex-col items-center px-4">
-      {/* Stacked and centered on narrow screens; centered radial hero left, reel right on wide ones. */}
-      <section className="grid w-full max-w-7xl items-center gap-12 pt-14 pb-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-20">
-        <div className="flex min-w-0 flex-col items-center text-center">
+    <main className="flex flex-col items-center">
+      {/* Full-bleed video hero header; forced dark surface so logo flow and typography stay crisp in both themes. */}
+      <section className="dark relative flex min-h-[600px] w-full flex-col justify-between overflow-hidden bg-black text-white lg:min-h-[min(84svh,760px)]">
+        <HeroVideo />
+
+        {/* Subtle radial vignette + vertical scrims keep the video vivid while ensuring legible foreground text. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.18)_0%,rgba(0,0,0,0.58)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/85"
+        />
+
+        {/* Upper band: animated isometric logo and converging format streams. */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-10 sm:pt-14">
           <HeroLogoFlow />
-          <h1
-            className="octant-rise mt-3 text-5xl font-semibold tracking-tight"
-            style={{ animationDelay: "0.9s" }}
-          >
-            Octant
-          </h1>
-          <p
-            className="octant-rise mt-4 text-xl text-fd-muted-foreground"
-            style={{ animationDelay: "1.1s" }}
-          >
-            N-dimensional data, in motion. <br />
-            <RotatingWord prefix="Explore" words={WORDS} />
-          </p>
+        </div>
+
+        {/* Lower band: title + rotating tagline on the left, primary CTAs on the right (centered on mobile). */}
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-6 px-6 pt-6 pb-12 text-center lg:flex-row lg:items-end lg:justify-between lg:px-8 lg:pb-14 lg:text-left">
+          <div>
+            <h1
+              className="octant-rise text-5xl font-semibold tracking-tight text-white drop-shadow-sm sm:text-6xl"
+              style={{ animationDelay: "0.9s" }}
+            >
+              Octant
+            </h1>
+            <p
+              className="octant-rise mt-3 text-lg text-white/80 sm:text-xl"
+              style={{ animationDelay: "1.1s" }}
+            >
+              N-dimensional data, in motion. <br className="sm:hidden" />
+              <RotatingWord prefix="Explore" words={WORDS} />
+            </p>
+          </div>
+
           <div
-            className="octant-rise mt-9 flex flex-wrap justify-center gap-3"
+            className="octant-rise flex flex-wrap justify-center gap-3 lg:justify-end"
             style={{ animationDelay: "1.3s" }}
           >
-            <a href={octantWebApp} className={primary}>
+            <a href={octantWebApp} className={heroPrimary}>
               Try in browser
             </a>
             <DownloadButton
-              className={secondary}
+              className={heroSecondary}
               fallback={asset("/docs/installation")}
             />
-            <Link href="/gallery" className={secondary}>
+            <Link href="/gallery" className={heroSecondary}>
               Gallery
             </Link>
           </div>
         </div>
-
-        <div className="octant-rise w-full" style={{ animationDelay: "1.5s" }}>
-          <HeroVideo />
-        </div>
       </section>
 
       <section
-        className="octant-rise flex w-full max-w-7xl flex-wrap items-center justify-center gap-3"
-        style={{ animationDelay: "1.6s" }}
+        className="octant-rise flex w-full max-w-7xl flex-wrap items-center justify-center gap-3 px-4 pt-10"
+        style={{ animationDelay: "1.5s" }}
       >
         <CargoInstall />
         {LINKS.map((l) => (
@@ -106,13 +124,13 @@ export default function HomePage() {
         ))}
       </section>
 
-      <section className="w-full max-w-3xl py-24 flex flex-col gap-16">
+      <section className="flex w-full max-w-3xl flex-col gap-16 px-4 py-24">
         {ROWS.map((r) => (
           <div key={r.title} className="octant-reveal text-center">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               {r.title}
             </h2>
-            <p className="mt-3 text-fd-muted-foreground text-lg">{r.body}</p>
+            <p className="mt-3 text-lg text-fd-muted-foreground">{r.body}</p>
           </div>
         ))}
       </section>

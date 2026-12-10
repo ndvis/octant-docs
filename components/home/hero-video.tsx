@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/shared";
 
 /**
- * The reel of Octant at work: muted and looping, with a pause button (WCAG 2.2.2,
- * motion longer than 5 s). Starts paused when motion is reduced or autoplay is refused.
+ * Full-bleed background reel of Octant at work: muted and looping, with a
+ * pause/play toggle (WCAG 2.2.2, motion longer than 5 s). Starts paused when
+ * motion is reduced or autoplay is refused.
  */
 export function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -28,10 +29,10 @@ export function HeroVideo() {
   };
 
   return (
-    <div className="relative">
+    <>
       <video
         ref={ref}
-        className="w-full aspect-video rounded-2xl border bg-black shadow-2xl"
+        className="absolute inset-0 h-full w-full object-cover bg-black"
         poster={asset("/hero-poster.jpg")}
         muted
         loop
@@ -46,7 +47,7 @@ export function HeroVideo() {
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause video" : "Play video"}
-        className="absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-white"
+        className="absolute top-4 right-4 z-20 flex size-9 items-center justify-center rounded-full bg-black/45 text-white/90 ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-white sm:top-6 sm:right-6"
       >
         {playing ? (
           <Pause className="size-4" fill="currentColor" />
@@ -54,6 +55,6 @@ export function HeroVideo() {
           <Play className="size-4" fill="currentColor" />
         )}
       </button>
-    </div>
+    </>
   );
 }
