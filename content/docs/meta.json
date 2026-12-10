@@ -11,10 +11,14 @@
     "vscode",
     "octant-serve",
     "ssh",
+    "---Plots---",
+    "plots",
+    "point-clouds",
     "---Controls---",
     "keyboard-shortcuts",
     "voice-commands",
-    "---Share and automate---",
+    "---Export and share---",
+    "export",
     "share-links",
     "snapshots"
   ]

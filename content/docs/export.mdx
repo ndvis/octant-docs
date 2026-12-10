@@ -1,0 +1,41 @@
+---
+title: Export figures
+description: Save or copy the current plot as PNG, JPEG, WebP, SVG, or PDF, with optional ROI cropping and Display P3 color tagging.
+---
+
+Press <kbd>Cmd</kbd> <kbd>S</kbd> (<kbd>Ctrl</kbd> <kbd>S</kbd> on Windows and Linux) to save
+the current figure immediately, or press <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>S</kbd>
+(<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd>) to open the **Save & Export Figure** dialog.
+
+## Formats
+
+| Format | Notes |
+|---|---|
+| **PNG** | Lossless raster image |
+| **JPEG** | Lossy raster image with a configurable quality slider |
+| **WebP** | Compact raster format suited for the web |
+| **SVG** | Embeds the rendered raster figure inside an SVG wrapper |
+| **PDF** | Embeds the rendered raster figure in a PDF document for manuscripts and slides |
+
+## Export area
+
+- **Full Canvas (with Overlays):** exports the entire plot area, including colorbars and axes.
+- **Framed ROI:** lets you drag a crop box on the canvas to export a specific region,
+  optionally locked to a fixed aspect ratio (`16:9`, `4:3`, or `1:1`).
+
+Choose how to save the figure:
+
+- **Save Figure** writes the file to the selected folder on desktop, or downloads it in the
+  browser.
+- **Copy to Clipboard** copies the rendered image directly to your clipboard.
+
+## Color profile
+
+By default, exported figures use untagged sRGB so they match what you see on screen. Enable
+**Display P3 color profile** to embed Display P3 primaries with a customizable **Gamma**
+(`1.8` to `2.6`; default `2.2`), producing richer, wider-gamut colors on compatible displays.
+Octant embeds this as an ICC profile in PNG, JPEG, WebP, and SVG files, and as a calibrated
+RGB color space in PDF files.
+
+To automate figure export from the command line, see
+[Thumbnails and scripting](/docs/snapshots).

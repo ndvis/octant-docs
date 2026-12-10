@@ -8,8 +8,9 @@ in cloud object storage. Written in Rust, it runs both as a native desktop appli
 as a web application compiled from the same codebase.
 
 Octant brings Earth-science and bioimaging workflows into a single tool: inspect GRIB
-forecasts and NetCDF model outputs alongside OME-Zarr microscopy plates, and switch between
-heatmaps, globes, 3D surfaces, and volumetric renderings without reloading your data.
+forecasts and NetCDF model outputs alongside OME-Zarr microscopy plates and LiDAR point
+clouds, and switch between heatmaps, 1D lines, 3D surfaces, spheres, volumes, and point
+clouds without reloading your data.
 
 <Cards>
   <Card title="Installation" href="/docs/installation">
@@ -19,7 +20,10 @@ heatmaps, globes, 3D surfaces, and volumetric renderings without reloading your 
     Load a local file, a cloud object store, or a shared link.
   </Card>
   <Card title="Supported formats" href="/docs/formats">
-    Zarr, Icechunk, OME-Zarr, GeoTIFF, NetCDF, HDF5, and GRIB2.
+    Zarr, Icechunk, OME-Zarr, GeoTIFF, NetCDF, HDF5, GRIB2, and LAS/LAZ point clouds.
+  </Card>
+  <Card title="Plot types" href="/docs/plots">
+    Switch between heatmaps, 1D lines, 3D surfaces, spheres, volumes, and point clouds.
   </Card>
   <Card title="Data on a server or cluster" href="/docs/remote-data">
     Explore datasets on a remote server or HPC cluster from VS Code, desktop Octant, or a

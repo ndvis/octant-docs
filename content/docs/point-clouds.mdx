@@ -1,0 +1,61 @@
+---
+title: LiDAR point clouds
+description: Visualize scattered LiDAR point clouds from LAS, LAZ, and COPC files with the Points plot type.
+---
+
+Octant reads scattered LiDAR point clouds from LAS, LAZ, and [COPC](https://copc.io/)
+(`.copc.laz`) files—locally or remotely over HTTP and S3—on both desktop and web. Open a file
+as you would any other dataset, select the `Points(x,y,z)` variable, and plot it as
+**Points**.
+
+<Callout type="info" title="Looking for gridded 3D point clouds?">
+  This page covers scattered LiDAR files plotted as **Points**. To render a regular 3D
+  gridded array (such as a Zarr or NetCDF volume) as points, use the **Point Cloud** plot type
+  described in [Plot types](/docs/plots#point-cloud).
+</Callout>
+
+Points plots are rendered on the GPU and require compute-shader support (WebGPU in the
+browser, or a compute-capable GPU on desktop). LiDAR point clouds can only be plotted as the
+base layer, not as overlays.
+
+## How points load
+
+Octant loads points up to a configurable **point budget**: 25 million on desktop and
+8 million in the browser by default.
+
+- **COPC files (`.copc.laz`):** Octant loads a coarse, evenly distributed subset from the
+  file's octree first and streams finer detail automatically as you zoom in.
+- **Plain LAS and LAZ files:** Octant samples evenly across the entire file up to the point
+  budget.
+
+The **Variables** panel displays how many of the file's total points are currently loaded.
+When many points project onto the same screen pixel, Octant automatically thins overlapping
+points so dense clouds remain smooth to orbit and zoom.
+
+## Settings
+
+The **Settings** panel provides these options for **Points** plots:
+
+| Setting | Description |
+|---|---|
+| **Color** | The point attribute mapped to the colormap, such as `Z` (default), `Intensity`, `Classification`, or `RGB`. Only attributes populated in the file are listed. |
+| **Size** | Point size on screen, in pixels (`1` to `16`; default `2`). |
+| **Z-Scale** | Vertical exaggeration (`0.1` to `10`; default `1`, true scale). |
+| **Budget (M points)** | Maximum number of points to load, in millions. Changing this value reloads the cloud. |
+| **Scale by value** | Optional attribute that scales each point's size between the **Min size** and **Max size** multipliers of the base point size. Choose **None** to draw all points at a uniform size. |
+
+Colormaps, color ranges, and the 3D slicer work the same way as in other 3D plots.
+
+## Point details
+
+Hover over any point to inspect its coordinates, classification (with the standard ASPRS
+class name), return number, GPS time, flags, and any extra attributes stored in the file.
+
+## Share links
+
+[Share links](/docs/share-links) for **Points** plots preserve these settings using
+`point_color`, `point_size`, `point_size_by`, `point_size_range`, and `zscale`:
+
+```text
+https://ndvis.github.io/octant/?src=https://x.org/a.copc.laz&var=Points(x,y,z)&plot=points&point_color=Intensity&point_size=2&zscale=1
+```

@@ -14,7 +14,8 @@ host.
 
 - **Direct click:** Click a file in the Explorer to open it immediately in Octant. This
   applies to NetCDF (`.nc`, `.nc4`, `.cdf`, `.netcdf`), HDF-EOS (`.he5`, `.hdf`), GRIB
-  (`.grib2`, `.grb2`, `.grib`, `.grb`), and Cloud-Optimized GeoTIFF (`.cog`) files.
+  (`.grib2`, `.grb2`, `.grib`, `.grb`), Cloud-Optimized GeoTIFF (`.cog`), and LiDAR
+  point cloud (`.las`, `.laz`) files.
 - **HDF5, MATLAB, and GeoTIFF** (`.h5`, `.hdf5`, `.mat`, `.tif`, `.tiff`): Because VS Code
   may associate other viewers with these formats, right-click the file and select
   **Open With... > Octant**.
@@ -29,11 +30,11 @@ automatically.
 
 Install **Octant** from the Extensions view (`ndvis.octant`). It is published on the
 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ndvis.octant) for
-VS Code and on [Open VSX](https://open-vsx.org/extension/ndvis/octant) for Cursor, VSCodium
+VS Code and on [Open VSX](https://open-vsx.org/extension/ndvis/octant) for Cursor, VSCodium,
 and other VS Code-compatible editors. Each
 [Octant release](https://github.com/ndvis/octant/releases/latest) also includes the
-extension as `octant-<version>.vsix`: in the **Extensions** view, click the **...** menu and
-select **Install from VSIX...**.
+extension as `octant-<version>.vsix`. To install it manually, open the **Extensions** view,
+click the **...** menu, and select **Install from VSIX...**.
 
 To build and package it yourself from the Octant repository:
 

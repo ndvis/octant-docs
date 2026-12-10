@@ -1,0 +1,127 @@
+---
+title: Plot types
+description: Overview of all seven visualization modes in Octant and their plot-specific settings.
+---
+
+Octant supports seven GPU-accelerated visualization modes. Open the plot type selector from the
+top bar—or press <kbd>P</kbd>—to switch between compatible modes without reloading your dataset.
+
+| Plot type | Input data | View | Overlays | `plot=` parameter |
+|---|---|---|---|---|
+| **Heatmap** | 2D gridded arrays, RGB/multi-channel composites, label images | 2D | Yes (up to 4) | `heatmap` |
+| **1D Line** | 1D arrays, or 1D profiles sliced from 2D/3D grids | 2D | No | `line` |
+| **Surface** | 2D gridded arrays and composites | 3D | Yes (up to 4) | `surface` |
+| **Sphere** | 2D geographic or projected grids and composites | 3D | Yes (up to 4) | `sphere` |
+| **Volume** | 3D gridded arrays and multi-channel volumes | 3D | No | `volume` |
+| **Point Cloud** | 3D gridded arrays and multi-channel volumes | 3D | No | `point cloud` |
+| **Points** | Scattered 3D LiDAR files (LAS, LAZ, COPC) | 3D | No | `points` |
+
+<Callout type="info" title="Point Cloud vs. Points">
+  Octant has two point-based 3D modes: **Point Cloud** draws regular 3D gridded arrays (such as
+  Zarr or NetCDF volumes) as a lattice of 3D points, whereas **Points** is a dedicated renderer
+  for scattered LiDAR point clouds (`.las`, `.laz`, `.copc.laz`). See
+  [LiDAR point clouds](/docs/point-clouds) for details on **Points**.
+</Callout>
+
+## Heatmap
+
+The default 2D view for gridded arrays, multi-channel RGB/fluorescence composites, and
+categorical label images. Multiscale pyramids (such as GeoZarr, OME-Zarr, and Cloud-Optimized
+GeoTIFFs) stream finer resolution levels automatically as you pan and zoom.
+
+- **View options:** toggle **Aspect Ratio** to preserve data proportions or fill the canvas,
+  show or hide **Axes** (major and minor ticks and grid lines), and enable the **Scale bar**
+  for microscopy datasets with physical pixel sizes.
+- **Geographic data:** toggle **Coastlines** at 110m, 50m, or 10m resolution.
+- **Large grids:** enable **2D Aggregation** to resample very large non-pyramidal grids for
+  interactive browsing.
+
+## 1D Line
+
+Plots 1D variables as line or scatter charts, or extracts 1D cross-sectional profiles along
+any spatial axis of a 2D or 3D variable.
+
+| Setting | Description |
+|---|---|
+| **Lines / Scatter** | Toggle continuous lines, point markers (with configurable **Point Size**), or both. |
+| **Custom Color** | Draw the series in a single solid color instead of mapping values through the colormap. |
+| **Line Profile** | For 2D and 3D arrays, choose the axis to slice along and scrub the **Profile Index**, or enable **All Lines Series** to overlay every profile at once. |
+
+## Surface
+
+Renders a 2D grid as a 3D height-displaced terrain. Works with single scalar fields, RGB and
+multi-channel composites, and up to four draped overlay layers.
+
+| Setting | Description |
+|---|---|
+| **Mode** | Choose **Bumpy** (smooth interpolated surface), **Steps** (flat cell tops), or **Voxel** (extruded 3D columns). |
+| **Height** | Vertical displacement scale (`0` to `5`). |
+| **Flip heights** | Place the highest value at the base so lower values rise above it. |
+| **Detail** | Controls how many grid cells are drawn on large arrays (`Screen`, `2x screen`, `4x screen`, or `Every cell`). Hover readouts always sample the full-resolution cell. |
+
+## Sphere
+
+Maps a 2D grid onto an interactive 3D globe, with optional 3D coastlines and draped overlays.
+Regional geographic grids sit at their true longitude/latitude extent, while global and
+projected grids wrap the full sphere. Multiscale datasets stream finer detail patches as you
+zoom in. Global [HEALPix](/docs/formats#grids) grids render each cell directly in place
+without resampling.
+
+| Setting | Description |
+|---|---|
+| **Mode** | Choose **Smooth** (flat globe), **Bumpy**, **Steps**, or **Voxel**. |
+| **Height & Flip heights** | Available in displaced modes (`Bumpy`, `Steps`, `Voxel`) to control radial relief. |
+| **Detail** | Controls mesh density on large grids (`Screen`, `2x screen`, `4x screen`, or `Every cell`). |
+
+## Volume
+
+Renders 3D gridded arrays using GPU raymarching. Supports both scalar volumes and
+multi-channel composites, as well as animated sliding windows when time or another axis is
+mapped to Z.
+
+| Setting | Description |
+|---|---|
+| **Algorithm** | Choose from **Volume Raymarching (DVR)**, **Maximum Intensity (MIP)**, **Minimum Intensity (MinIP)**, **Average Projection (X-ray)**, **Categorical Label Surface**, **Absorption RGBA**, **Additive RGBA**, and **Indexed RGBA**. |
+| **Surface** | In opaque DVR mode, choose whether the surface forms where values enter the **Color range** or at a specific **Value** (isosurface). |
+| **Quality** | Raymarch sampling rate per voxel (`0.25` to `2.0`). |
+| **Detail by view** | For multiscale volumes, streams finer bricks for the visible region once the camera rests. |
+| **Density / Attenuation** | Controls optical density (DVR and RGBA modes) or depth attenuation (MIP). |
+| **Z-Scale** | Vertical stretch factor (`0.05` to `10.0`). |
+
+## Point Cloud
+
+Draws each voxel of a regular 3D gridded array as a camera-facing point in 3D space—useful
+when you want to inspect sparse volumetric structures or discrete 3D grid values without
+volumetric blending.
+
+| Setting | Description |
+|---|---|
+| **Size** | Base point size (`0.01` to `5.0`). |
+| **Scale by value** | Scales each point's size according to its data value. |
+| **Z-Scale** | Vertical stretch factor (`0.05` to `10.0`). |
+| **Detail** | Controls grid thinning on large volumes (`Screen`, `2x screen`, `4x screen`, or `Every cell`). |
+
+## Points (LiDAR)
+
+Dedicated GPU point renderer for scattered 3D LiDAR files (`.las`, `.laz`, and `.copc.laz`).
+Unlike **Point Cloud**, **Points** reads unstructured XYZ coordinates and per-point attributes
+directly from the file, streams COPC octrees on demand, and thins overlapping screen pixels
+automatically.
+
+See [LiDAR point clouds](/docs/point-clouds) for loading behavior, point budgets, attribute
+coloring/sizing, and hover details.
+
+## Shared plot controls
+
+Most plot types share a common set of tools in the **Settings** panel:
+
+- **Colormaps and color range:** Choose a colormap, reverse it, set manual bounds, switch to
+  categorical binning, or pick clip and missing-data (`NaN`) colors.
+- **Transparency:** 3D surfaces, spheres, point clouds, and LiDAR points support
+  order-independent transparency when opacity is below 100% or an alpha curve is active;
+  volumes provide their own **Transparency** and **Lighting** toggles.
+- **3D Slicer:** All 3D plot types support interactive **Box** cropping on the canvas.
+  **Volume** and **Point Cloud** also support **Planes** mode to slice along individual
+  vertical, horizontal, or depth planes.
+- **Overlays:** Add up to four additional variables on top of a **Heatmap**, **Surface**, or
+  **Sphere**, each with its own colormap, opacity, and visibility toggle.

@@ -1,6 +1,6 @@
 ---
 title: Supported formats
-description: File formats and storage backends supported by Octant.
+description: File formats, grid types, and storage backends supported by Octant.
 ---
 
 | Format | Notes |
@@ -12,6 +12,23 @@ description: File formats and storage backends supported by Octant.
 | [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) | Classic and NetCDF-4 |
 | [HDF5](https://www.hdfgroup.org/solutions/hdf5/) and MATLAB v7.3 (`.mat`) | |
 | GRIB2 | JPEG2000-packed fields are supported on desktop only; NOAA and ECMWF sidecar indexes (`.idx`, `.index`) accelerate remote reads on desktop |
+| LAS, LAZ, and [COPC](https://copc.io/) (`.copc.laz`) | LiDAR point clouds, plotted as [Points](/docs/point-clouds). COPC files load coarse points first and refine as you zoom |
+
+## Grids
+
+In addition to regular rectilinear grids, Octant provides partial support for
+**[HEALPix](https://healpix.sourceforge.io/)** grids. A variable is detected as HEALPix when
+it has a cell dimension named `cell`, `cells`, `pix`, `pixels`, `ncells`, or containing
+`healpix`, or when it carries the
+[Zarr DGGS convention](https://github.com/zarr-conventions/dggs) or `healpix_zoom`,
+`healpix_nest`, or `healpix_order` attributes. Both ring and nested orderings are supported,
+and HEALPix variables can be plotted as **Heatmap**, **1D Line**, **Surface**, or **Sphere**.
+
+<Callout type="warn" title="HEALPix: global datasets only">
+  Octant currently reads only global HEALPix datasets covering the full sphere
+  (12 × `nside`² cells). Regional subsets, which store only a portion of the cells, are not
+  yet supported.
+</Callout>
 
 ## Storage backends
 
@@ -24,7 +41,7 @@ Octant can read datasets from the following locations:
   extension (see [Data on a server or cluster](/docs/remote-data))
 
 For Zarr, Icechunk, and GeoTIFF datasets, Octant reads only the chunks visible in the
-current viewport. NetCDF, HDF5, and GRIB2 files can be read locally or remotely over HTTP
+current viewport. NetCDF, HDF5, GRIB2, and LAS/LAZ files can be read locally or remotely over HTTP
 and S3 on both desktop and web.
 
 ## Browser limitations

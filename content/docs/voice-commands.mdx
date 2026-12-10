@@ -41,9 +41,12 @@ accuracy at the cost of higher latency. On desktop, Whisper accelerates inferenc
 silicon GPUs when available and falls back to the CPU otherwise. In the browser, inference
 runs on the CPU, so only the `tiny` model is offered.
 
-Whisper automatically detects the spoken language of each utterance. Commands are
-recognized in every language supported by Octant's interface, regardless of which display
-language is currently active.
+Speak in Octant's interface language: Whisper transcribes in the language selected in the
+top bar rather than guessing it for each utterance. To speak commands in another language,
+switch the interface language first. Octant biases transcription toward common command
+phrases, plot types, and colormap names to improve accuracy. If a command isn't recognized or
+a variable name isn't found, your next attempt automatically prioritizes the full command
+list or the closest matching names.
 
 ## Status indicators
 
@@ -60,6 +63,28 @@ language is currently active.
 After running a command, the voice bar reports the action taken (for example,
 `"Plotted t2m as Heatmap"`) or explains why it failed (for example,
 `"No variable matches 'sstt'"`) along with suggested close matches.
+
+## Spoken answers (desktop)
+
+On desktop, Octant can read responses aloud using
+[Phonon 31m](https://huggingface.co/gradium/phonon-31m-en), a lightweight local
+text-to-speech model. Like Whisper, it isn't bundled with Octant—the model (about 100 MB) is
+downloaded from Hugging Face on first use, verified against pinned cryptographic hashes, and
+cached locally. Spoken answers currently support English only. Choose the default voice or
+one of 24 American and British voices from the menu in the voice bar; each voice downloads
+when you first select it.
+
+Open the **Conversation** panel from the voice bar to inspect and control spoken output:
+
+- **Speak answers** (on by default) reads each command's response aloud.
+- **Details** expands the full response, such as every attribute of a described variable.
+- **Read all attributes** (off by default) reads up to 12 attributes of a described variable
+  instead of the first 3.
+- **Speak** reads the last response, the current command input, or custom text you type;
+  while speaking, the button changes to **Stop**.
+
+The microphone mutes automatically while Octant speaks so it doesn't pick up its own speech.
+Spoken answers are not yet available in the browser.
 
 ## Typed commands
 
@@ -79,6 +104,7 @@ be matched, Octant suggests the closest alternatives.
 | `open seasfire` | Open a gallery entry, or a dataset by URL or path (`s3://`, `gs://`, `https://`, or local path) |
 | `list the variables`, `search for temperature` | List or search variables in the current dataset |
 | `describe sst` | Display metadata for a variable or the active dataset |
+| `summary`, `what am I looking at` | Describe the current plot: variable, plot type, step, slice, value range, and colormap |
 | `select sst` | Select a variable without plotting it |
 | `plot t2m`, `plot t2m as a volume` | Plot a variable, optionally specifying a visualization mode |
 | `time 15 January 2020`, `go to March 2010` | Move a dimension to a specific coordinate value |

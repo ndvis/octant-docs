@@ -25,12 +25,18 @@ to generate and copy a link for your current plot automatically.
 | `anim` | Dimension to animate along. |
 | `<dimension>` | Coordinate value or slice range for a dimension, e.g., `time=2020-01-01..2020-12-31`. Prefix with `dim.` (`dim.<name>`) if a dimension name collides with a reserved query parameter. |
 | `step` | Initial step along the animated dimension. |
-| `plot` | Plot type: `heatmap`, `line`, `surface`, `volume`, `sphere`, or `point cloud`. |
+| `plot` | [Plot type](/docs/plots): `heatmap`, `line`, `surface`, `volume`, `sphere`, `point cloud` (gridded 3D), or `points` ([LiDAR point clouds](/docs/point-clouds)). |
 | `cmap` | Colormap identifier in `family:name` format. |
 | `range` | Colorbar minimum and maximum values, e.g., `250..310`. |
 | `view` | Visible viewport bounds for a zoomed heatmap (`x0..x1,y0..y1`) in coordinate units. |
 | `camera` | Camera orientation for 3D plots as `pitch,yaw,distance` (angles in degrees, followed by distance to the target point). Append three optional coordinates (`x,y,z`) when the target point is off-center (not applicable to `sphere`). Example: `camera=14.3,-30,2.6`. |
 | `overlay` | Variable rendered as an overlay on top of a heatmap; repeat the parameter to add multiple overlays. |
+| `coastlines` | Coastlines over a geographic plot: `on`, `off`, or colon-separated options: detail (`110m`, the default, `50m`, or `10m`), color as hex `rrggbb` or `rrggbbaa`, line width (`1` to `4`), and `full` to draw beyond the data's extent. Example: `coastlines=50m:ff0000ff:2`. |
+| `point_color` | Points plots: the attribute that colors the points, e.g., `Intensity`. |
+| `point_size` | Points plots: point size in pixels (`1` to `16`). |
+| `point_size_by` | Points plots: the attribute that scales each point's size, or `none`. |
+| `point_size_range` | Points plots, with `point_size_by`: minimum and maximum size factors, e.g., `0.5..2`. |
+| `zscale` | Points plots: vertical exaggeration (`0.1` to `10`; `1` is true scale). |
 
 Coordinate values follow the dataset's native representation—ISO dates, numeric values in
 coordinate units, or category labels. Use `#n` to select the `n`-th index position
